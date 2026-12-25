@@ -91,6 +91,15 @@ const MonochromeRecognition = dynamic(
   }
 );
 
+const MonochromeServices = dynamic(
+  () => import("./services").then((m) => m.MonochromeServices),
+  {
+    loading: () => (
+      <div className="w-full h-64 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-900/10" />
+    ),
+  }
+);
+
 const MonochromeContact = dynamic(
   () => import("./contact").then((m) => m.MonochromeContact),
   {
@@ -183,10 +192,13 @@ export function MonochromeMainPage({
           {/* 10. Recognition */}
           <MonochromeRecognition achievements={achievements} />
 
-          {/* 11. Contact & Message Dispatch */}
+          {/* 11. Services */}
+          <MonochromeServices />
+
+          {/* 12. Contact & Message Dispatch */}
           <MonochromeContact settings={settings} />
 
-          {/* 12. Footer */}
+          {/* 13. Footer */}
           <MonochromeFooter settings={settings} />
         </main>
       </div>
