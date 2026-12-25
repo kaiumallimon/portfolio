@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { isValidGitHubUsername } from "@/lib/github-username";
 
 interface GitHubUser {
   login: string;
@@ -29,18 +30,13 @@ export async function GET(
 ) {
   const { username } = await params;
 
-  if (!username) {
-    return NextResponse.json({ error: "Username required" }, { status: 400 });
+  if (!username || !isValidGitHubUsername(username)) {
+    return NextResponse.json({ error: "Invalid username" }, { status: 400 });
   }
 
-  // Debug: Check if token exists
   const hasToken = !!process.env.GITHUB_TOKEN;
   let useToken = hasToken;
   
-  console.log("=== GitHub API Debug ===");
-  console.log("Username:", username);
-  console.log("Token exists:", hasToken);
-  console.log("Token preview:", hasToken ? process.env.GITHUB_TOKEN?.substring(0, 7) + "..." : "NOT SET");
 
   try {
     /* ---------------- USER PROFILE ---------------- */
@@ -53,7 +49,6 @@ export async function GET(
       },
     });
 
-    console.log("User API status:", userRes.status);
 
     // If 401 (Unauthorized), try again without token
     if (userRes.status === 401 && useToken) {
@@ -89,7 +84,6 @@ export async function GET(
       }
     );
 
-    console.log("Repo API status:", repoRes.status);
 
     const repos: Repository[] = repoRes.ok ? await repoRes.json() : [];
 
@@ -114,7 +108,6 @@ export async function GET(
     let totalContributions = 0;
     let contributionDays: ContributionDay[] = [];
 
-    console.log("Fetching contribution data for:", username);
 
     // Only attempt GraphQL if we have a valid token (GraphQL API requires auth)
     if (useToken && process.env.GITHUB_TOKEN) {
@@ -150,13 +143,11 @@ export async function GET(
           }),
         });
 
-        console.log("GraphQL API status:", graphqlRes.status);
 
         if (graphqlRes.ok) {
           const data = await graphqlRes.json();
 
           // Debug: Log the full response
-          // console.log("GraphQL response:", JSON.stringify(data, null, 2));
 
           // Check for GraphQL errors
           if (data.errors) {
@@ -168,10 +159,9 @@ export async function GET(
 
           if (calendar) {
             totalContributions = calendar.totalContributions;
-            console.log("✅ Total contributions found:", totalContributions);
 
-            contributionDays = calendar.weeks.flatMap((week: any) =>
-              week.contributionDays.map((day: any) => ({
+            contributionDays = calendar.weeks.flatMap((week: { contributionDays: Array<{ date: string; contributionCount: number; contributionLevel: string }> }) =>
+              week.contributionDays.map((day) => ({
                 date: day.date,
                 count: day.contributionCount,
                 level:
@@ -186,7 +176,6 @@ export async function GET(
                     : 4,
               }))
             );
-            console.log("Contribution days array length:", contributionDays.length);
           } else {
             console.error("❌ No calendar data in response");
           }
@@ -266,10 +255,6 @@ export async function GET(
         ? "Advanced Class"
         : "Beginner Class";
 
-    console.log("=== Final Stats ===");
-    console.log("Total contributions:", totalContributions);
-    console.log("Total stars:", totalStars);
-    console.log("Longest streak:", longestStreak);
 
     /* ---------------- RESPONSE ---------------- */
     return NextResponse.json({
