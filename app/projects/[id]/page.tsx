@@ -15,6 +15,7 @@ import {
 import { RiGithubLine } from "@remixicon/react";
 import { MonochromeHeader } from "@/components/monochrome/header";
 import { DeviceMockup } from "@/components/monochrome/device-mockup";
+import { CaseStudySection } from "@/components/monochrome/case-study";
 import { MonochromeReadmeRenderer } from "@/components/monochrome/monochrome-readme-renderer";
 import { getProjectBySlugOrId, getSiteSettings } from "@/lib/data-service";
 import { getRepoReadme, getRepoMeta, parseRepo } from "@/lib/github";
@@ -299,6 +300,9 @@ export default async function ProjectDetailPage({
 
           {/* Stripe Divider */}
           <div className="stripe-divider h-8 border-b border-zinc-200 dark:border-zinc-800 w-full" />
+
+          {/* Case Study (renders only owner-filled fields) */}
+          <CaseStudySection caseStudy={project.caseStudy} title={title} />
 
           {/* GitHub README Section */}
           <section className="p-4 sm:p-6 md:p-8 space-y-6">
