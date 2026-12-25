@@ -13,9 +13,7 @@ import {
   Medal,
   Award,
   Maximize2,
-  TrendingUp,
   Target,
-  Flame,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { Achievement } from "@/types/content";
@@ -90,7 +88,6 @@ function ChampionHeroBento({
   return (
     <div
       data-gsap-card
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="col-span-1 lg:col-span-8 perspective-1000 flex flex-col"
@@ -198,7 +195,6 @@ function HonorsTelemetryBento({
   return (
     <div
       data-gsap-card
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="col-span-1 lg:col-span-4 perspective-1000 flex flex-col"
@@ -283,7 +279,6 @@ function LandscapeAchievementBento({
   return (
     <div
       data-gsap-card
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="col-span-1 lg:col-span-6 perspective-1000 flex flex-col"

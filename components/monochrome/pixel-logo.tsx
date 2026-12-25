@@ -11,7 +11,7 @@ export function PixelLogo({
 }) {
   return (
     <span
-      className={`${tiny5.className} font-tiny5 ${size} tracking-[0.22em] text-zinc-950 dark:text-zinc-50 select-none uppercase inline-block font-normal transition-transform duration-200 hover:scale-[1.02]`}
+      className={`${tiny5.className} font-tiny5 ${size} ${className} tracking-[0.22em] text-zinc-950 dark:text-zinc-50 select-none uppercase inline-block font-normal transition-transform duration-200 hover:scale-[1.02]`}
       style={{
         fontFamily: "var(--font-tiny5), 'Tiny5', monospace",
         letterSpacing: "0.22em",

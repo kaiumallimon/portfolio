@@ -10,6 +10,8 @@ interface Testimonial {
   handle?: string;
 }
 
+// NOT RENDERED: do not mount this section until the owner confirms each
+// quote is real and has permission to publish it.
 const testimonials: Testimonial[] = [
   {
     quote: "whoa, this is really dope — the regex parsing and sub-millisecond search is so snappy!",

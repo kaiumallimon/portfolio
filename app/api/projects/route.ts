@@ -5,9 +5,12 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request: NextRequest) {
   const searchParams = request.nextUrl.searchParams;
-  const page = parseInt(searchParams.get("page") || "1", 10);
-  const limit = parseInt(searchParams.get("limit") || "10", 10);
-  const query = searchParams.get("q") || "";
+  const parsedPage = Number.parseInt(searchParams.get("page") || "1", 10);
+  const parsedLimit = Number.parseInt(searchParams.get("limit") || "10", 10);
+  const page = Number.isInteger(parsedPage) && parsedPage >= 1 ? Math.min(parsedPage, 1000) : 1;
+  const limit =
+    Number.isInteger(parsedLimit) && parsedLimit >= 1 ? Math.min(parsedLimit, 50) : 10;
+  const query = (searchParams.get("q") || "").slice(0, 100);
 
   try {
     const result = await getPaginatedProjects({ page, limit, query });

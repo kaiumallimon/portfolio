@@ -88,7 +88,6 @@ const EASINGS: Record<string, (t: number) => number> = {
   spring: t => 1 + 2.4 * Math.pow(t - 1, 3) + 1.4 * Math.pow(t - 1, 2)
 };
 
-const SHAPES: ClickSparkShape[] = ['line', 'streak', 'dot', 'star'];
 const MAX_BURSTS = 32;
 const GRAVITY = 500;
 const REDUCED_MS = 320;

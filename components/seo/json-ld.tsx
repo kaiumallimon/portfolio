@@ -10,7 +10,7 @@ export function JsonLd({ settings }: JsonLdProps) {
   const title = settings?.title || "Full-Stack & Design Engineer";
   const description =
     settings?.headline ||
-    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science student at UIU.";
+    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science graduate of UIU.";
 
   const personId = `${SITE_URL}/#person`;
   const websiteId = `${SITE_URL}/#website`;

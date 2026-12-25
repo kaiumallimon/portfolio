@@ -25,22 +25,25 @@ const rawCache = cacheData as Record<
   }
 >;
 
-export const AVAILABLE_YEARS: YearContributionInfo[] = [
-  rawCache["2026"],
-  rawCache["2025"],
-  rawCache["2024"],
-  rawCache["2023"],
-  rawCache["2022"],
-].filter(Boolean);
+export const CURRENT_YEAR = new Date().getFullYear();
+const FIRST_YEAR = 2022;
+
+function emptyYear(year: number): YearContributionInfo {
+  return { year, label: String(year), total: 0, dateRange: "", data: [] };
+}
+
+// Current year first, down to FIRST_YEAR. Years without cached data get an
+// empty placeholder so the selector keeps working when the year rolls over;
+// live data is fetched from /api/github/contributions on mount.
+export const AVAILABLE_YEARS: YearContributionInfo[] = Array.from(
+  { length: Math.max(1, CURRENT_YEAR - FIRST_YEAR + 1) },
+  (_, i) => CURRENT_YEAR - i
+).map((year) => rawCache[String(year)] || emptyYear(year));
 
 export function getKaiumContributionData(): CalendarActivity[] {
-  return rawCache["2026"]?.data || [];
+  return rawCache[String(CURRENT_YEAR)]?.data || [];
 }
 
 export function getContributionByYear(year: number): YearContributionInfo {
-  return (
-    rawCache[String(year)] ||
-    AVAILABLE_YEARS.find((y) => y.year === year) ||
-    AVAILABLE_YEARS[0]
-  );
+  return rawCache[String(year)] || emptyYear(year);
 }

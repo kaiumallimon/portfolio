@@ -1,7 +1,9 @@
 'use client';
 
-import { Menu, X, ArrowUpRight, Sparkles, Send, FileText } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import gsap from 'gsap';
@@ -19,11 +21,10 @@ function MagneticNavButton({
   active: boolean;
   onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { ref, x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.2);
+  const { x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.2);
 
   return (
     <div
-      ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="inline-block"
@@ -60,11 +61,10 @@ function MagneticContactButton({
 }: {
   onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
 }) {
-  const { ref, x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.25);
+  const { x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.25);
 
   return (
     <div
-      ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="inline-block"
@@ -79,7 +79,7 @@ function MagneticContactButton({
         className="cursor-target group relative inline-flex items-center justify-center h-8 min-w-[110px] overflow-hidden rounded-full p-1 ps-3.5 pe-8 text-xs font-semibold text-slate-200 hover:text-white transition-all duration-500 hover:ps-8 hover:pe-3.5 bg-slate-900/80 hover:bg-slate-800/90 border border-white/12 hover:border-indigo-500/50 shadow-lg shadow-black/40 hover:shadow-indigo-500/25 backdrop-blur-xl select-none"
       >
         <span className="relative z-10 transition-all duration-500 leading-none whitespace-nowrap">
-          Let's Talk
+          Let&apos;s Talk
         </span>
         <div className="absolute right-1 flex h-6 w-6 items-center justify-center rounded-full bg-indigo-600 group-hover:bg-indigo-500 text-white border border-indigo-400/50 shadow-md shadow-indigo-600/30 transition-all duration-500 group-hover:right-[calc(100%-28px)] shrink-0">
           <ArrowUpRight size={13} className="transition-transform duration-500" />
@@ -95,7 +95,8 @@ export default function FloatingHeader() {
   const [displayName, setDisplayName] = useState('Kaium Al Limon');
   const [available, setAvailable] = useState(true);
   const [scrolled, setScrolled] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname()
+  const router = useRouter();
 
   const containerRef = useRef<HTMLDivElement>(null);
   const leftPodRef = useRef<HTMLDivElement>(null);
@@ -203,7 +204,7 @@ export default function FloatingHeader() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('#') && pathname !== '/') {
       e.preventDefault();
-      window.location.href = '/' + href;
+      router.push('/' + href);
     }
   };
 
@@ -240,14 +241,14 @@ export default function FloatingHeader() {
           style={{ opacity: 0 }}
           className="pointer-events-auto flex items-center gap-2.5 py-1.5"
         >
-          <a
+          <Link
             href="/"
             className="cursor-target flex items-center gap-2 text-white font-bold text-xs sm:text-sm tracking-widest uppercase group"
           >
             <span className="truncate max-w-[130px] sm:max-w-none text-slate-200 group-hover:text-white transition-colors">
               {displayName}
             </span>
-          </a>
+          </Link>
 
           {/* Availability Pulse Light */}
 
@@ -326,7 +327,7 @@ export default function FloatingHeader() {
               >
                 {/* Sheet Top: Logo / Brand Identity & Close Trigger */}
                 <div className="flex items-center justify-between pb-5 border-b border-white/10">
-                  <a
+                  <Link
                     href="/"
                     onClick={() => setMobileMenuOpen(false)}
                     className="cursor-target flex items-center gap-2 text-white font-bold text-sm tracking-tight group"
@@ -338,7 +339,7 @@ export default function FloatingHeader() {
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
                     </span>
-                  </a>
+                  </Link>
 
                   <button
                     onClick={() => setMobileMenuOpen(false)}
@@ -410,7 +411,7 @@ export default function FloatingHeader() {
                     className="cursor-target group relative flex items-center justify-center h-12 w-full overflow-hidden rounded-full p-1 ps-5 pe-12 text-sm font-semibold text-white transition-all duration-500 hover:ps-12 hover:pe-5 bg-indigo-600 hover:bg-indigo-500 border border-indigo-400/40 shadow-xl shadow-indigo-600/30 select-none"
                   >
                     <span className="relative z-10 transition-all duration-500 leading-none whitespace-nowrap">
-                      Let's Talk
+                      Let&apos;s Talk
                     </span>
                     <div className="absolute right-1 flex h-10 w-10 items-center justify-center rounded-full bg-white text-indigo-700 shadow-md transition-all duration-500 group-hover:right-[calc(100%-44px)] shrink-0">
                       <ArrowUpRight size={16} className="transition-transform duration-500" />

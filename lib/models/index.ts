@@ -21,6 +21,15 @@ const UserSchema = new Schema<IUser>(
 );
 
 // 2. Project Model
+export interface ICaseStudy {
+  problem?: string;
+  role?: string;
+  keyDecisions?: string;
+  challenges?: string;
+  results?: string;
+  screenshots?: string[];
+}
+
 export interface IProject extends Document {
   title: string;
   name?: string;
@@ -41,6 +50,7 @@ export interface IProject extends Document {
   order: number;
   client?: "web" | "mobile" | string;
   category: string;
+  caseStudy?: ICaseStudy;
   createdAt: Date;
 }
 
@@ -65,6 +75,14 @@ const ProjectSchema = new Schema<IProject>(
     order: { type: Number, default: 0 },
     client: { type: String },
     category: { type: String, default: "Web" },
+    caseStudy: {
+      problem: { type: String },
+      role: { type: String },
+      keyDecisions: { type: String },
+      challenges: { type: String },
+      results: { type: String },
+      screenshots: { type: [String], default: [] },
+    },
   },
   { timestamps: true }
 );
@@ -140,7 +158,7 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     name: { type: String, default: "Kaium Al Limon" },
     title: { type: String, default: "Full-Stack & Design Engineer" },
     headline: { type: String, default: "Building high-precision web, mobile & distributed systems." },
-    bio: { type: String, default: "Computer Science student at UIU. Passionate about software craftsmanship, minimal design, and scalable architecture." },
+    bio: { type: String, default: "Computer Science graduate of UIU. Passionate about software craftsmanship, minimal design, and scalable architecture." },
     email: { type: String, default: "kaiumallimon@gmail.com" },
     location: { type: String, default: "Dhaka, Bangladesh" },
     timezone: { type: String, default: "Asia/Dhaka" },

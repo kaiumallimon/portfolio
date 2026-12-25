@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import cacheData from "@/lib/github-contributions-cache.json";
+import { isValidGitHubUsername } from "@/lib/github-username";
 
 const GH_GRAPHQL_ENDPOINT = "https://api.github.com/graphql";
 
@@ -44,9 +45,16 @@ export async function GET(req: NextRequest) {
     searchParams.get("username") ||
     process.env.GITHUB_USERNAME ||
     "kaiumallimon";
+  if (!isValidGitHubUsername(username)) {
+    return NextResponse.json({ error: "Invalid username" }, { status: 400 });
+  }
   const now = new Date();
   const currentYear = now.getFullYear();
-  const year = yearParam ? parseInt(yearParam, 10) : currentYear;
+  const parsedYear = yearParam ? Number.parseInt(yearParam, 10) : currentYear;
+  const year =
+    Number.isInteger(parsedYear) && parsedYear >= 2008 && parsedYear <= currentYear
+      ? parsedYear
+      : currentYear;
 
   const token =
     process.env.GITHUB_TOKEN || process.env.GITHUB_FINE_GRAINED_TOKEN;

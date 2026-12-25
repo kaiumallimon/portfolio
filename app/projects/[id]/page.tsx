@@ -15,17 +15,22 @@ import {
 import { RiGithubLine } from "@remixicon/react";
 import { MonochromeHeader } from "@/components/monochrome/header";
 import { DeviceMockup } from "@/components/monochrome/device-mockup";
+import { CaseStudySection } from "@/components/monochrome/case-study";
 import { MonochromeReadmeRenderer } from "@/components/monochrome/monochrome-readme-renderer";
 import { getProjectBySlugOrId, getSiteSettings } from "@/lib/data-service";
 import { getRepoReadme, getRepoMeta, parseRepo } from "@/lib/github";
 import { SITE_URL } from "@/lib/site";
+import GradientASCII from "@/components/GradientASCII";
+import { Reveal } from "@/components/monochrome/reveal";
+import BlurText from "@/components/BlurText";
+import { AnimatedButton } from "@/components/monochrome/animated-button";
 
 const MonochromeFooter = dynamicImport(
   () =>
     import("@/components/monochrome/footer").then((m) => m.MonochromeFooter),
   {
     loading: () => (
-      <div className="w-full h-56 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-900/10" />
+      <div className="h-56 w-full bg-[#050308]" />
     ),
   }
 );
@@ -137,53 +142,48 @@ export default async function ProjectDetailPage({
       : undefined;
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 transition-colors duration-200">
+    <div className="min-h-screen bg-[#050308] text-zinc-100 selection:bg-[#f97316] selection:text-zinc-950">
       {/* Central Editorial Container */}
-      <div className="mx-auto max-w-5xl bg-white dark:bg-zinc-950 border-x border-zinc-200 dark:border-zinc-800 min-h-screen flex flex-col justify-between">
+      <div id="main-content" className="mx-auto flex min-h-screen w-[min(1160px,calc(100%-2rem))] flex-col justify-between">
         <div>
           {/* Header */}
           <MonochromeHeader />
 
+
+
+          {/* Project Hero Header */}
+          <Reveal><section className="relative -mt-24 overflow-hidden pb-14 pt-32 sm:pb-20 sm:pt-44 -mx-[max(1rem,calc((100vw-1160px)/2))] px-[max(1rem,calc((100vw-1160px)/2))]"><div className="absolute inset-0" aria-hidden="true"><GradientASCII className="h-full w-full" colors={["#431407","#9a3412","#f97316","#fed7aa"]} shape="horizon" cellSize={18} density={0.35} glyphOpacity={0.4} glow={0.12} flicker={0.15} softness={0.65} scale={1} flow={0.5} speed={0.7} gradientOpacity={0.4} grain={0.08} mouseInteraction scrambleRadius={0.1} clickEffect="wave" intro={false} dpr={1.25} /></div><div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,3,8,0.6)_0%,rgba(5,3,8,0.15)_35%,transparent_60%,rgba(5,3,8,0.9)_100%)]" aria-hidden="true" /><div className="pointer-events-none absolute left-1/3 top-1/2 h-[240px] w-[min(520px,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f97316]/15 blur-[110px] sm:h-[320px]" aria-hidden="true" /><div className="relative">
           {/* Top Breadcrumb Navigation Bar */}
-          <div className="px-4 sm:px-6 py-3 border-b border-zinc-200 dark:border-zinc-800 flex items-center justify-between text-xs font-mono">
-            <div className="flex items-center gap-2 text-zinc-500">
+          <div className="mb-8 flex items-center justify-between text-xs font-mono">
+            <div className="flex items-center gap-2 text-white/45">
               <Link
                 href="/"
-                className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Home
               </Link>
               <span>/</span>
               <Link
                 href="/projects"
-                className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+                className="hover:text-white transition-colors"
               >
                 Projects
               </Link>
               <span>/</span>
-              <span className="text-zinc-950 dark:text-zinc-100 font-medium truncate max-w-[200px] sm:max-w-xs">
+              <span className="text-white font-medium truncate max-w-[200px] sm:max-w-xs">
                 {title}
               </span>
             </div>
-
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-1.5 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">All Projects</span>
-            </Link>
+            <Link href="/projects" className="inline-flex items-center gap-1.5 text-white/60 transition-colors hover:text-white"><ArrowLeft className="h-3.5 w-3.5" /><span className="hidden sm:inline">All Projects</span></Link>
           </div>
-
-          {/* Project Hero Header */}
-          <section className="p-4 sm:p-6 md:p-8 space-y-6 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
+<div className="space-y-6">
             {/* Category badge */}
             <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded-xs text-[11px] font-mono font-medium border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300">
-                [{categoryLabel}]
+              <span className="rounded-full border border-[#f97316]/35 bg-[#f97316]/10 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#fdba74]">
+                {categoryLabel}
               </span>
               {meta?.defaultBranch && (
-                <span className="text-[11px] font-mono text-zinc-400">
+                <span className="font-mono text-[11px] text-white/40">
                   branch: {meta.defaultBranch}
                 </span>
               )}
@@ -191,11 +191,10 @@ export default async function ProjectDetailPage({
 
             {/* Title & Summary */}
             <div className="space-y-3">
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 font-sans">
-                {title}
-              </h1>
+              <h1 className="font-bricolage text-[clamp(2.2rem,9vw,4.5rem)] font-semibold leading-[1.02] tracking-tight text-white">
+                <BlurText text={title} animateBy="words" effect="focus" delay={90} stepDuration={0.35} blur={8} startDelay={350} className="inline" /></h1>
               {summary && (
-                <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed max-w-3xl">
+                <p className="text-sm sm:text-base text-white/60 font-sans leading-relaxed max-w-3xl">
                   {summary}
                 </p>
               )}
@@ -204,52 +203,36 @@ export default async function ProjectDetailPage({
             {/* Action Buttons & Links */}
             <div className="flex flex-wrap items-center gap-3 pt-1">
               {demoUrl && (
-                <a
-                  href={demoUrl.startsWith("http") ? demoUrl : `https://${demoUrl}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-medium rounded-xs bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950 hover:opacity-90 active:scale-95 transition-all shadow-xs"
-                >
-                  <span>Live Demo</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                <AnimatedButton href={demoUrl.startsWith("http") ? demoUrl : `https://${demoUrl}`} iconName="arrow">Live Demo</AnimatedButton>
               )}
 
               {githubUrl && (
-                <a
-                  href={githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-medium rounded-xs border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 hover:border-zinc-400 dark:hover:border-zinc-600 hover:text-zinc-950 dark:hover:text-white transition-all shadow-xs"
-                >
-                  <RiGithubLine className="w-4 h-4" />
-                  <span>GitHub Repository</span>
-                </a>
+                <AnimatedButton href={githubUrl} variant="ghost" iconName="github">GitHub Repository</AnimatedButton>
               )}
             </div>
 
             {/* Live GitHub Telemetry Strip */}
             {meta && (
-              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-900 flex flex-wrap items-center gap-4 text-xs font-mono text-zinc-500">
+              <div className="pt-4 border-t border-zinc-100 dark:border-zinc-900 flex flex-wrap items-center gap-4 text-xs font-mono text-white/45">
                 <span className="flex items-center gap-1.5" title="GitHub Stars">
-                  <Star className="w-3.5 h-3.5 text-zinc-400" />
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                  <Star className="w-3.5 h-3.5 text-white/40" />
+                  <span className="font-semibold text-white tabular-nums">
                     {meta.stars}
                   </span>
                   <span>stars</span>
                 </span>
 
                 <span className="flex items-center gap-1.5" title="GitHub Forks">
-                  <GitFork className="w-3.5 h-3.5 text-zinc-400" />
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                  <GitFork className="w-3.5 h-3.5 text-white/40" />
+                  <span className="font-semibold text-white tabular-nums">
                     {meta.forks}
                   </span>
                   <span>forks</span>
                 </span>
 
                 <span className="flex items-center gap-1.5" title="Open Issues">
-                  <CircleDot className="w-3.5 h-3.5 text-zinc-400" />
-                  <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                  <CircleDot className="w-3.5 h-3.5 text-white/40" />
+                  <span className="font-semibold text-white tabular-nums">
                     {meta.openIssues}
                   </span>
                   <span>open issues</span>
@@ -257,15 +240,15 @@ export default async function ProjectDetailPage({
 
                 {meta.language && (
                   <span className="flex items-center gap-1.5">
-                    <span className="size-2 rounded-full bg-emerald-500" />
-                    <span className="text-zinc-900 dark:text-zinc-100">
+                    <span className="size-2 rounded-full bg-[#f97316]" />
+                    <span className="text-white">
                       {meta.language}
                     </span>
                   </span>
                 )}
 
                 {meta.license && (
-                  <span className="text-zinc-400">
+                  <span className="text-white/40">
                     License: {meta.license}
                   </span>
                 )}
@@ -278,38 +261,43 @@ export default async function ProjectDetailPage({
                 {tags.map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-0.5 text-xs font-mono bg-zinc-50 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-800 rounded-xs"
+                    className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white/70"
                   >
                     {tag}
                   </span>
                 ))}
               </div>
             )}
-          </section>
+          </div></div></section></Reveal>
 
           {/* Visual Device Representation Frame */}
-          <div className="h-48 sm:h-64 md:h-80 w-full border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 flex items-center justify-center relative overflow-hidden">
-            <DeviceMockup
+          <div className="relative flex h-[420px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] border border-white/10 bg-[#050308] sm:h-[480px] md:h-[520px] sm:rounded-[1.75rem]">
+            <div className="pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"><GradientASCII className="h-full w-full" colors={["#431407","#9a3412","#f97316","#fed7aa"]} shape="horizon" cellSize={18} density={0.35} glyphOpacity={0.35} glow={0.12} flicker={0.15} softness={0.65} scale={1} flow={0.5} speed={0.7} gradientOpacity={0.35} grain={0.08} intro={false} dpr={1.25} /></div>
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.045)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.045)_1px,transparent_1px)] bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[220px] w-[min(520px,90vw)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#f97316]/15 blur-[100px]" aria-hidden="true" />
+            <div className="relative flex h-full items-center justify-center py-8 [&_svg]:max-h-full"><DeviceMockup
               type={isMobile ? "mobile" : "web"}
               category={categoryLabel}
               title={title}
               slug={project.slug}
-            />
+            /></div>
           </div>
 
           {/* Stripe Divider */}
-          <div className="stripe-divider h-8 border-b border-zinc-200 dark:border-zinc-800 w-full" />
+
+          {/* Case Study (renders only owner-filled fields) */}
+          <CaseStudySection caseStudy={project.caseStudy} title={title} />
 
           {/* GitHub README Section */}
-          <section className="p-4 sm:p-6 md:p-8 space-y-6">
-            <div className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 overflow-hidden rounded-xs">
+          <Reveal><section className="space-y-6 py-10 sm:py-14">
+            <div>
               {/* README File Header */}
-              <div className="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/70 flex items-center justify-between text-xs font-mono">
-                <div className="flex items-center gap-2 text-zinc-800 dark:text-zinc-200 font-medium">
-                  <FileText className="w-4 h-4 text-zinc-500" />
+              <div className="flex items-center justify-between border-b border-white/10 pb-4 font-mono text-xs">
+                <div className="flex items-center gap-2 text-white/85 font-medium">
+                  <FileText className="w-4 h-4 text-white/45" />
                   <span>README.md</span>
-                  <span className="text-zinc-400">·</span>
-                  <span className="text-[11px] text-zinc-500">
+                  <span className="text-white/40">·</span>
+                  <span className="text-[11px] text-white/45">
                     {meta?.defaultBranch || "main"}
                   </span>
                 </div>
@@ -319,7 +307,7 @@ export default async function ProjectDetailPage({
                     href={`${githubUrl}/blob/${meta?.defaultBranch || "main"}/README.md`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-white/45 hover:text-[#fdba74] transition-colors"
                   >
                     <span className="hidden sm:inline">View Raw on GitHub</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -328,19 +316,19 @@ export default async function ProjectDetailPage({
               </div>
 
               {/* README Markdown Body */}
-              <div className="p-4 sm:p-6 md:p-8">
+              <div className="pt-6 sm:pt-8">
                 {readme ? (
                   <MonochromeReadmeRenderer content={readme} rawBase={rawBase} />
                 ) : (
                   <div className="py-8 text-center space-y-4">
-                    <Code2 className="w-8 h-8 text-zinc-400 mx-auto" />
+                    <Code2 className="w-8 h-8 text-white/40 mx-auto" />
                     <div className="space-y-1">
-                      <h3 className="text-sm font-semibold font-mono text-zinc-900 dark:text-zinc-100">
+                      <h3 className="text-sm font-semibold font-mono text-white">
                         {githubUrl
                           ? "README currently unavailable via GitHub API"
                           : "No public GitHub repository linked"}
                       </h3>
-                      <p className="text-xs text-zinc-500 max-w-md mx-auto font-sans">
+                      <p className="text-xs text-white/45 max-w-md mx-auto font-sans">
                         {description || summary || "This project is currently private or in active staging."}
                       </p>
                     </div>
@@ -350,7 +338,7 @@ export default async function ProjectDetailPage({
                         href={githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-xs border border-zinc-200 dark:border-zinc-800 hover:border-zinc-400 text-zinc-700 dark:text-zinc-300 transition-colors"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/15 px-4 py-2 text-xs font-mono hover:border-[#f97316]/60 text-white/70 transition-colors"
                       >
                         <RiGithubLine className="w-3.5 h-3.5" />
                         <span>Visit Repository Directly</span>
@@ -360,16 +348,15 @@ export default async function ProjectDetailPage({
                 )}
               </div>
             </div>
-          </section>
+          </section></Reveal>
 
           {/* Stripe Divider */}
-          <div className="stripe-divider h-8 border-y border-zinc-200 dark:border-zinc-800 w-full" />
 
           {/* Bottom Action Footer */}
-          <div className="px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/40 dark:bg-zinc-900/20">
+          <div className="flex flex-col items-center justify-between gap-4 py-10 sm:flex-row">
             <Link
               href="/projects"
-              className="inline-flex items-center gap-2 text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-white transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-mono font-medium text-white/70 hover:text-[#fdba74] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to all projects</span>
@@ -378,7 +365,7 @@ export default async function ProjectDetailPage({
             <div className="flex items-center gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-mono font-medium rounded-xs bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950 hover:opacity-90 active:scale-95 transition-all shadow-xs"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#f97316] px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-[#fb923c] active:scale-95"
               >
                 <span>Discuss this project</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -388,7 +375,7 @@ export default async function ProjectDetailPage({
         </div>
 
         {/* Footer */}
-        <MonochromeFooter settings={settings} />
+        <Reveal><MonochromeFooter settings={settings} /></Reveal>
       </div>
     </div>
   );

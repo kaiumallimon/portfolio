@@ -44,7 +44,7 @@
                "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
                "Noto Color Emoji";
 
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo,
+  --font-mono: var(--font-ubuntu-mono), ui-monospace, "SFMono-Regular", Menlo,
                Consolas, "Liberation Mono", monospace;
 
   --font-tiny5: var(--font-tiny5), monospace;

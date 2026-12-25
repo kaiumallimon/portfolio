@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { cn } from "@/lib/utils";
 import { sanitizeAndResolveReadme } from "@/lib/github";
+import { MermaidDiagram } from "./mermaid-diagram";
 
 interface MonochromeReadmeRendererProps {
   content: string;
@@ -112,21 +113,21 @@ export function MonochromeReadmeRenderer({
               {...props}
             />
           ),
-          img: ({ className: c, alt, ...props }) => (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              alt={alt || ""}
-              loading="lazy"
-              className={cn(
-                "my-3 max-w-full max-h-[520px] w-auto inline-block rounded-xs border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 shadow-xs align-top m-1.5",
-                c
-              )}
-              {...props}
-            />
-          ),
+          img: ({ className: c, alt, ...props }) => {
+            const match = /\|w=(\d+)$/.exec(alt || "");
+            const width = match ? Number(match[1]) : undefined;
+            const cleanAlt = (alt || "").replace(/\|w=\d+$/, "");
+            return (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img alt={cleanAlt} loading="lazy" width={width} style={width ? { width } : undefined} className={cn("my-3 max-w-full max-h-[520px] w-auto align-top m-1.5", width && width <= 320 ? "mx-auto block" : "inline-block", c)} {...props} />
+            );
+          },
           hr: () => <hr className="my-6 border-zinc-200 dark:border-zinc-800" />,
           code: ({ className: c, children, ...props }) => {
             const isBlock = /language-/.test(c || "");
+            if ((c || "").includes("language-mermaid")) {
+              return <MermaidDiagram chart={String(children).replace(/\n$/, "")} />;
+            }
             if (isBlock) {
               return (
                 <code
@@ -146,16 +147,14 @@ export function MonochromeReadmeRenderer({
               </code>
             );
           },
-          pre: ({ className: c, ...props }) => (
-            <pre
-              data-lenis-prevent
-              className={cn(
-                "my-4 overflow-x-auto rounded-xs border border-zinc-800 bg-zinc-950 p-4 text-xs font-mono text-zinc-200 shadow-inner",
-                c
-              )}
-              {...props}
-            />
-          ),
+          pre: ({ className: c, children, ...props }) => {
+            const child = Array.isArray(children) ? children[0] : children;
+            const childClass = (child as { props?: { className?: string } })?.props?.className || "";
+            if (childClass.includes("language-mermaid")) return <>{children}</>;
+            return (
+              <pre data-lenis-prevent className={cn("my-4 overflow-x-auto rounded-xl border border-white/10 bg-black/40 p-4 text-xs font-mono text-zinc-200", c)} {...props}>{children}</pre>
+            );
+          },
           table: ({ className: c, ...props }) => (
             <div data-lenis-prevent className="my-4 overflow-x-auto border border-zinc-200 dark:border-zinc-800 rounded-xs">
               <table

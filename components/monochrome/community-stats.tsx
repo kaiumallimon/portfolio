@@ -1,78 +1,67 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { SectionHeading } from "./section-heading";
+import { motion } from "framer-motion";
 import { CountUp, EASE_OUT, DURATION_NORMAL } from "@/lib/motion";
+import { SITE_STATS } from "@/lib/site-stats";
 
-export function MonochromeCommunityStats() {
-  const shouldReduceMotion = useReducedMotion();
+const CARD_STYLES = [
+  "bg-[linear-gradient(145deg,#0099dc,#35b6f2)] text-white",
+  "bg-[#f1f5f9] text-zinc-950 dark:bg-zinc-900 dark:text-zinc-50",
+  "bg-lime-300 text-zinc-950",
+  "bg-zinc-950 text-white dark:bg-white dark:text-zinc-950",
+];
+
+export function MonochromeCommunityStats({
+  githubStars,
+}: {
+  githubStars?: number | null;
+}) {
 
   const stats = [
-    { label: "Years in Software Development", value: "3+" },
-    { label: "Competitions", value: "4" },
-    { label: "Wins & Top 3s", value: "4" },
-    { label: "GitHub Stars", value: "22" },
+    {
+      label: "Years in Software Development",
+      value: SITE_STATS.yearsInSoftwareDevelopment,
+    },
+    { label: "Competitions", value: SITE_STATS.competitions },
+    { label: "Wins & Top 3s", value: SITE_STATS.winsAndTop3s },
+    ...(typeof githubStars === "number"
+      ? [{ label: "GitHub Stars", value: String(githubStars) }]
+      : []),
   ];
 
-  const containerVariants = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.07,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: DURATION_NORMAL,
-        ease: EASE_OUT,
-      },
-    },
-  };
-
   return (
-    <section className="w-full bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: DURATION_NORMAL, ease: EASE_OUT }}
-        className="py-4 border-b border-zinc-200 dark:border-zinc-800"
-      >
-        <h2 className="text-center text-xs font-mono font-medium tracking-wider text-zinc-500 uppercase">
-          Key Metrics &amp; Milestones
-        </h2>
-      </motion.div>
+    <section>
+      <SectionHeading eyebrow="Milestones" title="Proof of progress." />
 
       <motion.dl
-        initial="hidden"
-        whileInView="visible"
+        initial={false}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
-        variants={containerVariants}
-        className="grid gap-3.5 p-4 sm:p-6 font-mono text-xs sm:text-sm"
+        transition={{ duration: DURATION_NORMAL, ease: EASE_OUT }}
+        className={`grid gap-4 sm:grid-cols-2 ${
+          stats.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+        }`}
       >
-        {stats.map((s, idx) => (
+        {stats.map((stat, index) => (
           <motion.div
-            key={idx}
-            variants={itemVariants}
-            className="flex items-baseline gap-2"
+            key={stat.label}
+            className={`flex min-h-48 flex-col justify-between rounded-[1.75rem] p-6 shadow-[0_24px_60px_rgba(2,132,199,0.08)] ${
+              CARD_STYLES[index % CARD_STYLES.length]
+            }`}
           >
-            <dt className="flex flex-1 items-baseline gap-2 text-zinc-600 dark:text-zinc-400 after:flex-1 after:translate-y-0.75 after:border-b after:border-dashed after:border-zinc-200 dark:after:border-zinc-800">
-              {s.label}
+            <dt className="max-w-40 text-sm font-medium leading-6 opacity-75">
+              {stat.label}
             </dt>
-            <dd className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-              <CountUp value={s.value} delay={idx * 0.06} />
+            <dd className="font-display mt-10 text-6xl font-semibold tracking-[-0.05em] tabular-nums">
+              <CountUp value={stat.value} delay={index * 0.06} />
             </dd>
           </motion.div>
         ))}
       </motion.dl>
 
-      <div className="stripe-divider h-8 border-t border-zinc-200 dark:border-zinc-800 w-full" />
+      <div className="stripe-divider h-8 w-full border-t border-zinc-200 dark:border-zinc-800" />
     </section>
   );
 }

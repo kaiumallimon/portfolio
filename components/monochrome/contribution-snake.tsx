@@ -226,7 +226,7 @@ export function ContributionSnake({
             y={1 * STEP + CELL_SIZE / 2}
             dominantBaseline="central"
             textAnchor="end"
-            className="fill-zinc-400 dark:fill-zinc-500 font-mono text-[10px]"
+            className="fill-white/40 font-mono text-[10px]"
           >
             Mon
           </text>
@@ -235,7 +235,7 @@ export function ContributionSnake({
             y={3 * STEP + CELL_SIZE / 2}
             dominantBaseline="central"
             textAnchor="end"
-            className="fill-zinc-400 dark:fill-zinc-500 font-mono text-[10px]"
+            className="fill-white/40 font-mono text-[10px]"
           >
             Wed
           </text>
@@ -244,7 +244,7 @@ export function ContributionSnake({
             y={5 * STEP + CELL_SIZE / 2}
             dominantBaseline="central"
             textAnchor="end"
-            className="fill-zinc-400 dark:fill-zinc-500 font-mono text-[10px]"
+            className="fill-white/40 font-mono text-[10px]"
           >
             Fri
           </text>
@@ -257,27 +257,27 @@ export function ContributionSnake({
               const isFood = foodSet.has(key);
 
               let fillClass =
-                "fill-zinc-100 dark:fill-zinc-900 transition-colors duration-100";
+                "fill-white/[0.06] transition-colors duration-100";
 
               if (isHead) {
                 // Bright high-contrast snake head
-                fillClass = "fill-zinc-950 dark:fill-zinc-50";
+                fillClass = "fill-white";
               } else if (snakeIndex !== undefined) {
                 // Monochrome gradient body
                 if (snakeIndex === 1) {
-                  fillClass = "fill-zinc-800 dark:fill-zinc-200";
+                  fillClass = "fill-[#fdba74]";
                 } else if (snakeIndex === 2) {
-                  fillClass = "fill-zinc-700 dark:fill-zinc-300";
+                  fillClass = "fill-[#fb923c]";
                 } else if (snakeIndex === 3) {
-                  fillClass = "fill-zinc-500 dark:fill-zinc-500";
+                  fillClass = "fill-[#f97316]";
                 } else if (snakeIndex === 4) {
-                  fillClass = "fill-zinc-400 dark:fill-zinc-600";
+                  fillClass = "fill-[#ea580c]";
                 } else {
-                  fillClass = "fill-zinc-300 dark:fill-zinc-700";
+                  fillClass = "fill-[#9a3412]";
                 }
               } else if (isFood) {
                 // Food cell - high intensity
-                fillClass = "fill-emerald-600 dark:fill-emerald-400";
+                fillClass = "fill-[#f97316]";
               }
 
               return (
@@ -287,8 +287,8 @@ export function ContributionSnake({
                   y={r * STEP}
                   width={CELL_SIZE}
                   height={CELL_SIZE}
-                  rx={0}
-                  ry={0}
+                  rx={3}
+                  ry={3}
                   className={fillClass}
                 />
               );
@@ -298,35 +298,35 @@ export function ContributionSnake({
       </div>
 
       {/* Snake Telemetry / Loading Status Bar */}
-      <div className="w-full max-w-[795px] mt-2 pt-2 border-t border-dashed border-zinc-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-zinc-500">
+      <div className="w-full max-w-[795px] mt-2 pt-2 border-t border-dashed border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-white/50">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f97316] opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#f97316]"></span>
           </span>
-          <span className="text-zinc-900 dark:text-zinc-100 font-medium">
+          <span className="text-white font-medium">
             {standalone ? "Snake Arcade" : `Loading ${targetYear} data...`}
           </span>
           {score > 0 && (
-            <span className="text-zinc-400 dark:text-zinc-500">
+            <span className="text-white/40">
               ({score} {score === 1 ? "cell" : "cells"} eaten)
             </span>
           )}
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="hidden sm:inline-flex items-center gap-1 text-zinc-400 dark:text-zinc-500">
+          <span className="hidden sm:inline-flex items-center gap-1 text-white/40">
             <span>Steer with</span>
-            <kbd className="px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+            <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-[10px] text-white/70 border border-white/10">
               ↑
             </kbd>
-            <kbd className="px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+            <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-[10px] text-white/70 border border-white/10">
               ↓
             </kbd>
-            <kbd className="px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+            <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-[10px] text-white/70 border border-white/10">
               ←
             </kbd>
-            <kbd className="px-1 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-[10px] text-zinc-700 dark:text-zinc-300 border border-zinc-200 dark:border-zinc-700">
+            <kbd className="px-1 py-0.5 rounded bg-white/[0.06] text-[10px] text-white/70 border border-white/10">
               →
             </kbd>
           </span>
@@ -334,7 +334,7 @@ export function ContributionSnake({
           {onComplete && (
             <button
               onClick={onComplete}
-              className="text-[11px] font-mono text-zinc-500 hover:text-zinc-950 dark:hover:text-zinc-100 underline decoration-zinc-300 dark:decoration-zinc-700 underline-offset-2 transition-colors cursor-pointer"
+              className="text-[11px] font-mono text-white/50 hover:text-white underline decoration-white/30 underline-offset-2 transition-colors cursor-pointer"
             >
               {standalone ? "Close Arcade" : "Skip"}
             </button>

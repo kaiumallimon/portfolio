@@ -35,7 +35,6 @@ function ToolCardItem({ tool, index }: { tool: ToolItem; index: number }) {
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ ...springs.gentle, delay: 0.15 + index * 0.1 }}
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="perspective-1000 w-full"

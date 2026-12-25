@@ -65,7 +65,7 @@ export default function UIUCGPACalculatorView() {
     };
 
     const calculateCreditsCompleted = () => {
-        let totalCredits = courses.reduce((sum, course) => sum + course.creditHours, 0);
+        const totalCredits = courses.reduce((sum, course) => sum + course.creditHours, 0);
         return totalCredits + creditsCompleted;
     };
 

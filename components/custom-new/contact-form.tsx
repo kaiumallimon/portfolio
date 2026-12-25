@@ -6,7 +6,6 @@ import {
   Check,
   MapPin,
   Clock,
-  Send,
   Sparkles,
   ArrowUpRight,
   Loader2,
@@ -211,7 +210,6 @@ export default function ContactForm({
           {/* Left Column (5 Cols): Telemetry, Communication & Social Dock */}
           <div
             data-gsap-card
-            ref={leftTilt.ref}
             onMouseMove={leftTilt.handleMouseMove}
             onMouseLeave={leftTilt.handleMouseLeave}
             className="lg:col-span-5 flex flex-col justify-between perspective-1000"
@@ -368,7 +366,6 @@ export default function ContactForm({
           {/* Right Column (7 Cols): High-End Interactive Glass Form */}
           <div
             data-gsap-card
-            ref={rightTilt.ref}
             onMouseMove={rightTilt.handleMouseMove}
             onMouseLeave={rightTilt.handleMouseLeave}
             className="lg:col-span-7 perspective-1000 flex flex-col"
@@ -474,7 +471,6 @@ export default function ContactForm({
 
                   {/* Magnetic Sliding Circle Submit Button (Consistent with Header Architecture) */}
                   <div
-                    ref={buttonMagnetic.ref}
                     onMouseMove={buttonMagnetic.handleMouseMove}
                     onMouseLeave={buttonMagnetic.handleMouseLeave}
                     className="w-full pt-2"

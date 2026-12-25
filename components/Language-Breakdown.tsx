@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, Calendar, Code2, Sparkles, Layers, Terminal, GitFork, Cpu } from 'lucide-react';
+import { BarChart3, Calendar, Code2, Layers } from 'lucide-react';
 import {
   SiDart,
   SiTypescript,
@@ -13,7 +13,7 @@ import {
   SiKotlin,
   SiSwift,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiRuby,
 } from 'react-icons/si';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -114,7 +114,7 @@ const LANGUAGE_CONFIG: Record<
   CSS: {
     color: '#563d7c',
     gradient: 'from-[#563d7c] to-[#3d2b58]',
-    icon: SiCss3,
+    icon: SiCss,
     textColor: 'text-indigo-400',
     border: 'hover:border-indigo-500/40',
     bg: 'bg-indigo-500/10',
@@ -228,7 +228,6 @@ export default function LanguageBreakdown() {
         ) : (
           <div
             data-gsap-card
-            ref={cardTilt.ref}
             onMouseMove={cardTilt.handleMouseMove}
             onMouseLeave={cardTilt.handleMouseLeave}
             className="perspective-1000"

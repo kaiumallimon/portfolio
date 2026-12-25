@@ -30,7 +30,6 @@ export const FrostedHeader: React.FC<FrostedHeaderProps> = ({
   children,
   className = "",
   onMobileMenuToggle,
-  showSearch = true,
   hasBorder = true,
 }) => {
 

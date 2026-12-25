@@ -55,6 +55,8 @@ export const STACK_CATEGORIES: StackCategory[] = [
       { name: "MongoDB", note: "used in: Portfolio database layer" },
       { name: "Firebase" },
       { name: "Supabase", note: "used in: Aven (AI Workspace)" },
+      { name: "bKash", note: "used in: MediTouch payment flow" },
+      { name: "Stripe", note: "used in: GadgetWizard checkout" },
     ],
   },
   {

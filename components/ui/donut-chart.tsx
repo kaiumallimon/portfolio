@@ -29,16 +29,16 @@ export function DonutChart({
   const cx = size / 2;
   const cy = size / 2;
 
-  let offset = 0;
-  const segments = data
+  const visible = data
     .map((d, idx) => ({ ...d, idx }))
-    .filter((d) => d.value > 0)
-    .map((d) => {
-      const len = total > 0 ? (d.value / total) * circumference : 0;
-      const seg = { ...d, len, dashOffset: -offset };
-      offset += len;
-      return seg;
-    });
+    .filter((d) => d.value > 0);
+  const segments = visible.map((d, i) => {
+    const len = total > 0 ? (d.value / total) * circumference : 0;
+    const offset = visible
+      .slice(0, i)
+      .reduce((sum, prev) => sum + (total > 0 ? (prev.value / total) * circumference : 0), 0);
+    return { ...d, len, dashOffset: -offset };
+  });
 
   const center = active != null ? data[active] : null;
   const pct = (v: number) =>

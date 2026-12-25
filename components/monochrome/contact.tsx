@@ -1,9 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
+import { BlurHeading } from "./blur-heading";
 import { motion, useReducedMotion } from "framer-motion";
-import { MessageSquare, ArrowRight, Copy, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
+import { RiArrowRightUpLine } from "react-icons/ri";
+import { AnimatedButton } from "./animated-button";
 import { ISiteSettings } from "@/lib/models";
 import { toast } from "sonner";
 import { EASE_OUT, DURATION_NORMAL } from "@/lib/motion";
@@ -12,73 +14,40 @@ export function MonochromeContact({ settings }: { settings: ISiteSettings }) {
   const [copied, setCopied] = useState(false);
   const shouldReduceMotion = useReducedMotion();
   const email = settings.email || "kalimon291@gmail.com";
-
   const copyEmail = () => {
     navigator.clipboard.writeText(email);
     setCopied(true);
     toast.success("Email address copied to clipboard");
     setTimeout(() => setCopied(false), 2000);
   };
-
   return (
-    <section id="contact" className="w-full bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
-      {/* Clean Centered CTA Stage */}
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: DURATION_NORMAL, ease: EASE_OUT }}
-        className="px-4 sm:px-6 py-14 sm:py-20 text-center max-w-2xl mx-auto space-y-6"
-      >
-        {/* Subtle Online Indicator */}
-        <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 font-mono text-xs">
-          <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-400 dark:bg-zinc-500 opacity-75" />
-            <span className="relative inline-flex size-2 rounded-full bg-zinc-900 dark:bg-zinc-100" />
-          </span>
-          <span>Online // Ready to Connect</span>
-        </div>
-
-        {/* Clean Headline & Copy */}
-        <div className="space-y-3">
-          <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 font-sans">
-            Let’s build something together.
-          </h3>
-          <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 font-mono max-w-lg mx-auto leading-relaxed">
-            Calibrate project requirements, explore collaboration, and route your brief directly to my inbox.
+    <section id="contact" className="py-16 text-zinc-100 sm:py-24 lg:py-32">
+      <motion.div initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: DURATION_NORMAL, ease: EASE_OUT }} onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--cx", `${e.clientX - r.left}px`); e.currentTarget.style.setProperty("--cy", `${e.clientY - r.top}px`); }} className="group/cta relative overflow-hidden rounded-[1.5rem] bg-[#f97316] px-5 py-10 sm:rounded-[2rem] text-center shadow-[0_35px_90px_rgba(249,115,22,0.35)] sm:px-14 sm:py-20">
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/cta:opacity-100" style={{ background: "radial-gradient(480px circle at var(--cx, 50%) var(--cy, 50%), rgba(255,255,255,0.28), transparent 65%)" }} />
+        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full border-[28px] border-white/15 transition-transform duration-700 group-hover/cta:scale-110" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-32 -left-20 size-80 rounded-full border-[36px] border-zinc-950/10 transition-transform duration-700 group-hover/cta:scale-110" />
+        <div className="relative">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-zinc-950/20 bg-white/20 px-3.5 py-1.5 text-xs font-semibold sm:px-4 sm:py-2 sm:text-sm text-zinc-950">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-zinc-950 opacity-60" />
+              <span className="relative inline-flex size-2 rounded-full bg-zinc-950" />
+            </span>
+            Open to software roles, product teams, and interesting problems
+          </div>
+          <BlurHeading main="Let's build something" accent="worth shipping." accentClassName="font-serif-display font-normal italic text-white" className="font-bricolage mx-auto mt-6 max-w-3xl text-[clamp(1.9rem,9vw,2.5rem)] sm:mt-8 font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl" />
+          <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 sm:mt-5 sm:text-base text-zinc-950/70">
+            I am looking for a team where I can own products end to end, from the first sketch to the final release.
           </p>
-        </div>
-
-        {/* Action Button Pair */}
-        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-          <Link
-            href="/contact"
-            prefetch={false}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950 font-mono text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shadow-sm group cursor-pointer"
-          >
-            <MessageSquare className="size-3.5 text-zinc-300 dark:text-zinc-600 group-hover:text-white dark:group-hover:text-zinc-950 group-hover:scale-110 transition-all" />
-            <span>Let&apos;s Talk</span>
-            <ArrowRight className="size-3.5 group-hover:translate-x-0.5 transition-transform" />
-          </Link>
-
-          <button
-            type="button"
-            onClick={copyEmail}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 font-mono text-xs hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer shadow-2xs"
-            title="Copy email to clipboard"
-          >
-            {copied ? <Check className="size-3.5 text-zinc-950 dark:text-zinc-50" /> : <Copy className="size-3.5" />}
-            <span>{email}</span>
-          </button>
-        </div>
-
-        {/* Sub-telemetry footnote */}
-        <div className="pt-2 text-[11px] font-mono text-zinc-400 dark:text-zinc-500">
-          Typical response turnaround &lt; 24 hrs // Dhaka (GMT+6)
+          <div className="mt-7 flex flex-col items-center justify-center gap-3 min-[420px]:flex-row min-[420px]:flex-wrap sm:mt-9">
+            <AnimatedButton href="/contact" prefetch={false} availability flood="white" icon={RiArrowRightUpLine} className="bg-zinc-950 text-white shadow-none [&>span:last-child]:bg-white [&>span:last-child]:text-zinc-950 hover:[&>span:last-child]:bg-zinc-950 hover:[&>span:last-child]:text-white">Let&apos;s talk</AnimatedButton>
+            <button type="button" onClick={copyEmail} title="Copy email to clipboard" className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-zinc-950/25 bg-white/20 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-white/35">
+              {copied ? <Check className="size-3.5 text-zinc-950" /> : <Copy className="size-3.5" />}
+              <span>{email}</span>
+            </button>
+          </div>
+          <p className="mt-6 font-mono text-[11px] sm:mt-8 uppercase tracking-[0.16em] text-zinc-950/55">Typically replies within 24 hours · Dhaka (UTC+6)</p>
         </div>
       </motion.div>
-
-      <div className="stripe-divider h-8 border-t border-zinc-200 dark:border-zinc-800 w-full" />
     </section>
   );
 }

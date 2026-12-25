@@ -1,4 +1,5 @@
 "use client"
+import { useMounted } from "@/hooks/use-mounted"
 
 import React from "react"
 import {
@@ -8,7 +9,6 @@ import {
     DialogHeader,
     DialogTitle,
     DialogDescription,
-    DialogFooter,
 } from "@/components/ui/dialog"
 
 interface ClientOnlyDialogProps {
@@ -26,11 +26,7 @@ export function ClientOnlyDialog({
     children, 
     className 
 }: ClientOnlyDialogProps) {
-    const [mounted, setMounted] = React.useState(false)
-
-    React.useEffect(() => {
-        setMounted(true)
-    }, [])
+    const mounted = useMounted()
 
     // Return a placeholder during SSR to avoid hydration mismatch
     if (!mounted) {

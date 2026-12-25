@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import "@/styles/globals.css";
 import Script from "next/script";
 import { Suspense } from "react";
-import { geistSans, geistMono, tiny5 } from "@/lib/fonts";
+import { bricolage, ubuntuMonoFont, displayFont, instrumentSerif, tiny5 } from "@/lib/fonts";
 import { getSiteSettings } from "@/lib/data-service";
 import { SITE_URL } from "@/lib/site";
 import GAListener from "@/lib/ga-listener";
-import ClickSpark from "@/components/ClickSpark";
-import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
 import { JsonLd } from "@/components/seo/json-ld";
+import { InverseCursor } from "@/components/monochrome/inverse-cursor";
+import ClickSpark from "@/components/ClickSpark";
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = `${settings?.name || "Kaium Al Limon"} — ${settings?.title || "Full-Stack & Design Engineer"}`;
   const description =
     settings?.headline ||
-    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science student at UIU.";
+    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science graduate of UIU.";
 
   const ogImageUrl = `${SITE_URL}/og-image.png`;
 
@@ -107,24 +107,15 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${tiny5.variable} dark`}
+      className={`${bricolage.variable} ${ubuntuMonoFont.variable} ${displayFont.variable} ${instrumentSerif.variable} ${tiny5.variable} dark`}
       suppressHydrationWarning
     >
       <head>
-        {/* Anti-flash inline script for BoardUI light/dark theme switch */}
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              try {
-                var stored = localStorage.getItem('boardui:theme');
-                if (stored === 'light') {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.classList.add('light');
-                } else {
-                  document.documentElement.classList.add('dark');
-                  document.documentElement.classList.remove('light');
-                }
-              } catch (e) {}
+              document.documentElement.classList.add('dark');
+              document.documentElement.classList.remove('light');
             `,
           }}
         />
@@ -144,7 +135,7 @@ export default async function RootLayout({
 
       <body
         suppressHydrationWarning
-        className={`${geistSans.className} font-sans antialiased bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 min-h-screen`}
+        className={`${displayFont.className} font-sans antialiased bg-[#050308] text-zinc-100 min-h-screen`}
       >
         {/* Google Analytics */}
         <Script
@@ -164,11 +155,16 @@ export default async function RootLayout({
           <GAListener />
         </Suspense>
 
-        <SmoothScrollProvider>
-          <ClickSpark preset="comet">
-            {children}
-          </ClickSpark>
-        </SmoothScrollProvider>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-zinc-950 focus:text-white dark:focus:bg-zinc-50 dark:focus:text-zinc-950 font-mono text-xs font-semibold"
+        >
+          Skip to content
+        </a>
+        <InverseCursor />
+        <ClickSpark sparkColor={["#f97316", "#fdba74", "#ffffff"]} sparkCount={10} sparkRadius={26} sparkSize={12} duration={500}>
+          {children}
+        </ClickSpark>
       </body>
     </html>
   );

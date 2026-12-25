@@ -26,7 +26,6 @@ function ProjectCardItem({ project, index }: { project: Project; index: number }
   return (
     <div
       data-gsap-card
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="perspective-1000"
@@ -114,7 +113,7 @@ function ProjectCardItem({ project, index }: { project: Project; index: number }
                     <div className="h-3 bg-white/5 rounded w-full" />
                     <div className="h-3 bg-white/5 rounded w-5/6" />
                     <div className="h-14 bg-emerald-500/10 border border-emerald-500/20 rounded-xl mt-2 flex items-center px-3 text-xs text-emerald-400 font-mono">
-                      // production-ready
+                      {"// production-ready"}
                     </div>
                   </div>
                 </div>

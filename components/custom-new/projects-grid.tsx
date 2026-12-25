@@ -30,7 +30,6 @@ function ProjectGridItem({ project, index }: { project: Project; index: number }
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={springs.gentle}
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="perspective-1000 w-full"
@@ -118,7 +117,7 @@ function ProjectGridItem({ project, index }: { project: Project; index: number }
                     <div className="h-3 bg-white/5 rounded w-full" />
                     <div className="h-3 bg-white/5 rounded w-5/6" />
                     <div className="h-14 bg-emerald-500/10 border border-emerald-500/20 rounded-xl mt-2 flex items-center px-3 text-xs text-emerald-400 font-mono">
-                      // production-ready
+                      {"// production-ready"}
                     </div>
                   </div>
                 </div>
@@ -170,7 +169,7 @@ export function ProjectsGrid({ projects }: { projects: Project[] }) {
           return (
             <button
               key={tab.id}
-              onClick={() => setFilter(tab.id as any)}
+              onClick={() => setFilter(tab.id as "all" | "mobile" | "web")}
               className={`relative px-4 py-2 text-xs font-semibold rounded-full flex items-center gap-2 cursor-target transition-colors ${
                 active ? "text-white" : "text-slate-400 hover:text-white"
               }`}

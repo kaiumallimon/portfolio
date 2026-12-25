@@ -1,20 +1,22 @@
 "use client";
 
 import React, { useState, useMemo, useEffect, useRef, useCallback } from "react";
+import { Reveal } from "./reveal";
+import BlurText from "@/components/BlurText";
 import dynamic from "next/dynamic";
-import { RiSearchLine, RiCloseLine, RiHomeLine, RiLoader4Line } from "@remixicon/react";
+import { RiSearchLine, RiCloseLine, RiLoader4Line } from "@remixicon/react";
 import { IProject, ISiteSettings } from "@/lib/models";
 import { PaginatedProjectsResult } from "@/lib/data-service";
 import { MonochromeHeader } from "./header";
 import { ProjectCard } from "./project-card";
-import { Breadcrumb, BreadcrumbItem } from "@/components/base/breadcrumb/breadcrumb";
+import GradientASCII from "@/components/GradientASCII";
 import { ProjectConstellation } from "./project-constellation";
 
 const MonochromeFooter = dynamic(
   () => import("./footer").then((m) => m.MonochromeFooter),
   {
     loading: () => (
-      <div className="w-full h-56 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-900/10" />
+      <div className="h-56 w-full bg-[#050308]" />
     ),
   }
 );
@@ -192,9 +194,9 @@ export function ProjectsArchiveView({
       const existing = document.getElementById(`project-${slug}`);
       if (existing) {
         existing.scrollIntoView({ behavior: "smooth", block: "center" });
-        existing.classList.add("ring-2", "ring-zinc-950", "dark:ring-zinc-100");
+        existing.classList.add("ring-2", "ring-[#f97316]");
         setTimeout(() => {
-          existing.classList.remove("ring-2", "ring-zinc-950", "dark:ring-zinc-100");
+          existing.classList.remove("ring-2", "ring-[#f97316]");
         }, 1200);
         return;
       }
@@ -212,9 +214,9 @@ export function ProjectsArchiveView({
             const el = document.getElementById(`project-${slug}`);
             if (el) {
               el.scrollIntoView({ behavior: "smooth", block: "center" });
-              el.classList.add("ring-2", "ring-zinc-950", "dark:ring-zinc-100");
+              el.classList.add("ring-2", "ring-[#f97316]");
               setTimeout(() => {
-                el.classList.remove("ring-2", "ring-zinc-950", "dark:ring-zinc-100");
+                el.classList.remove("ring-2", "ring-[#f97316]");
               }, 1200);
             }
           }, 150);
@@ -231,36 +233,32 @@ export function ProjectsArchiveView({
   }, [globalProjects.length]);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 transition-colors duration-200">
+    <div className="min-h-screen bg-[#050308] text-zinc-100 selection:bg-[#f97316] selection:text-zinc-950">
       {/* Central Editorial Container */}
-      <div className="mx-auto max-w-5xl bg-white dark:bg-zinc-950 border-x border-zinc-200 dark:border-zinc-800 min-h-screen flex flex-col justify-between">
+      <div id="main-content" className="flex min-h-screen flex-col justify-between">
         <div>
           {/* Header */}
           <MonochromeHeader />
 
           {/* Page Banner / Tightened Hero */}
-          <section className="px-4 sm:px-6 py-5 sm:py-6 md:py-7 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-center">
+          <section className="relative -mt-24 overflow-hidden border-b border-white/10 pb-12 pt-32 sm:pb-16 sm:pt-44">
+            <div className="absolute inset-0" aria-hidden="true"><GradientASCII className="h-full w-full" colors={["#431407", "#9a3412", "#f97316", "#fed7aa"]} shape="horizon" cellSize={18} density={0.35} glyphOpacity={0.4} glow={0.12} flicker={0.15} softness={0.65} scale={1} flow={0.5} speed={0.7} gradientOpacity={0.4} grain={0.08} mouseInteraction scrambleRadius={0.1} clickEffect="wave" intro={false} dpr={1.25} /></div>
+            <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(5,3,8,0.6)_0%,rgba(5,3,8,0.15)_35%,transparent_60%,rgba(5,3,8,0.92)_100%)]" aria-hidden="true" />
+            <div className="pointer-events-none absolute left-1/3 top-1/2 h-[240px] w-[min(520px,90vw)] sm:h-[320px] -translate-y-1/2 rounded-full bg-[#f97316]/15 blur-[110px]" aria-hidden="true" />
+            <Reveal><div className="relative mx-auto grid w-[min(1160px,calc(100%-2rem))] grid-cols-1 items-center gap-8 sm:gap-10 md:grid-cols-12">
               {/* Left Column: Breadcrumb, H1, Description, Metadata row */}
               <div className="md:col-span-7 flex flex-col justify-center">
-                <Breadcrumb className="mb-2 sm:mb-2.5">
-                  <BreadcrumbItem href="/" icon={RiHomeLine}>
-                    Overview
-                  </BreadcrumbItem>
-                  <BreadcrumbItem current>Projects Archive</BreadcrumbItem>
-                </Breadcrumb>
+                <p className="mb-4 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.22em] text-[#f97316]"><span className="size-2 rounded-full bg-[#f97316]" /> Projects</p>
 
                 <div className="space-y-1.5">
-                  <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold tracking-tight text-zinc-950 dark:text-zinc-50 font-sans leading-tight">
-                    Projects Archive
-                  </h1>
-                  <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 font-sans max-w-md sm:max-w-lg leading-relaxed">
+                  <h1 className="font-bricolage text-[clamp(2.4rem,11vw,3rem)] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl"><BlurText text="Every build," animateBy="words" effect="focus" delay={90} stepDuration={0.35} blur={8} startDelay={350} className="inline" />{" "}<span className="font-serif-display font-normal italic text-[#fdba74]"><BlurText text="in one place." animateBy="words" effect="focus" delay={90} stepDuration={0.35} blur={8} startDelay={650} className="inline" /></span></h1>
+                  <p className="mt-4 max-w-lg text-[15px] sm:mt-5 sm:text-base leading-7 text-white/60">
                     {descriptionText}
                   </p>
                 </div>
 
                 {/* Metadata Row — Plain, non-interactive text based on global dataset */}
-                <div className="flex items-center gap-2 mt-4 pt-3.5 border-t border-zinc-200/80 dark:border-zinc-800/80 text-[11px] font-mono text-zinc-600 dark:text-zinc-400 select-none">
+                <div className="mt-6 flex flex-wrap items-center sm:mt-7 gap-2 font-mono text-xs uppercase tracking-[0.16em] text-white/45">
                   <span>
                     {globalProjects.length} projects · Mobile & Web
                   </span>
@@ -277,29 +275,30 @@ export function ProjectsArchiveView({
                   onSelectProject={handleSelectProject}
                 />
               </div>
-            </div>
+            </div></Reveal>
           </section>
 
           {/* Search Bar */}
-          <section className="px-4 sm:px-6 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
-            <div className="relative w-full max-w-lg">
+          <Reveal>
+          <section className="mx-auto w-[min(1160px,calc(100%-2rem))] pb-2 pt-8 sm:pt-10">
+            <div className="relative w-full max-w-xl">
               {isSearching ? (
-                <RiLoader4Line className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 dark:text-zinc-400 animate-spin" />
+                <RiLoader4Line className="absolute left-4 top-1/2 size-4 -translate-y-1/2 animate-spin text-[#f97316]" />
               ) : (
-                <RiSearchLine className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 dark:text-zinc-400" />
+                <RiSearchLine className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-white/40" />
               )}
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by title, stack, keyword (Flutter, Next.js, etc.)..."
-                className="w-full pl-8.5 pr-8 py-1.5 text-xs font-mono rounded-xs border border-zinc-200 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/60 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:outline-none focus:border-zinc-500 dark:focus:border-zinc-500 transition-colors"
+                className="w-full rounded-full border-2 border-white/10 bg-black/30 py-3.5 pl-11 pr-10 text-sm text-white outline-none transition placeholder:text-white/35 focus:border-[#f97316]/40 focus:outline-none focus-visible:outline-none"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 p-0.5 cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 cursor-pointer p-0.5 text-white/40 transition hover:text-white"
                   title="Clear search"
                   aria-label="Clear search"
                 >
@@ -307,10 +306,10 @@ export function ProjectsArchiveView({
                 </button>
               )}
             </div>
-          </section>
+          </section></Reveal>
 
           {/* Results Status Subtext */}
-          <div className="px-4 sm:px-6 py-2 border-b border-zinc-100 dark:border-zinc-900 bg-zinc-50/30 dark:bg-zinc-900/20 flex items-center justify-between text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
+          <div className="mx-auto flex w-[min(1160px,calc(100%-2rem))] items-center justify-between py-5 font-mono text-xs text-white/45">
             <span>
               Showing {displayedProjects.length} of {totalMatching} {searchQuery ? "results" : "projects"}
             </span>
@@ -318,7 +317,7 @@ export function ProjectsArchiveView({
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="hover:underline text-zinc-800 dark:text-zinc-200 cursor-pointer font-medium"
+                className="cursor-pointer font-medium text-[#fdba74] hover:underline"
               >
                 Reset search
               </button>
@@ -326,10 +325,10 @@ export function ProjectsArchiveView({
           </div>
 
           {/* Projects Grid */}
-          <section className="p-4 sm:p-6">
+          <section className="mx-auto w-[min(1160px,calc(100%-2rem))] pb-16 sm:pb-24">
             {displayedProjects.length > 0 ? (
               <div className="space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
                   {displayedProjects.map((p, index) => {
                     const slug = p.slug || (p._id ? String(p._id) : `project-${index}`);
                     return (
@@ -347,36 +346,36 @@ export function ProjectsArchiveView({
                 {hasMore && (
                   <div ref={sentinelRef} className="pt-2 space-y-4">
                     {/* Skeleton Wireframe Preview Cards */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
-                      <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 p-5 space-y-4 animate-pulse rounded-xs">
-                        <div className="h-36 bg-zinc-100 dark:bg-zinc-900/80 rounded-xs flex items-center justify-center border border-zinc-200/50 dark:border-zinc-800/50">
-                          <span className="w-2 h-2 bg-zinc-400 dark:bg-zinc-600 animate-ping" />
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
+                      <div className="animate-pulse space-y-4 rounded-[1.75rem] border border-dashed border-white/10 bg-white/[0.03] p-5">
+                        <div className="flex h-36 items-center justify-center rounded-3xl border border-white/10 bg-white/[0.03]">
+                          <span className="size-2 animate-ping rounded-full bg-[#f97316]" />
                         </div>
                         <div className="space-y-2 pt-1">
-                          <div className="h-3 w-20 bg-zinc-200 dark:bg-zinc-800 rounded-xs" />
-                          <div className="h-4 w-44 bg-zinc-200 dark:bg-zinc-800 rounded-xs" />
-                          <div className="h-3 w-5/6 bg-zinc-100 dark:bg-zinc-900 rounded-xs" />
+                          <div className="h-3 w-20 rounded-full bg-white/10" />
+                          <div className="h-4 w-44 rounded-full bg-white/10" />
+                          <div className="h-3 w-5/6 rounded-full bg-white/[0.06]" />
                         </div>
                       </div>
-                      <div className="border border-dashed border-zinc-200 dark:border-zinc-800 bg-zinc-50/50 dark:bg-zinc-900/30 p-5 space-y-4 animate-pulse rounded-xs hidden sm:block">
-                        <div className="h-36 bg-zinc-100 dark:bg-zinc-900/80 rounded-xs flex items-center justify-center border border-zinc-200/50 dark:border-zinc-800/50">
-                          <span className="w-2 h-2 bg-zinc-400 dark:bg-zinc-600 animate-ping" />
+                      <div className="animate-pulse space-y-4 rounded-[1.75rem] border border-dashed border-white/10 bg-white/[0.03] p-5 hidden sm:block">
+                        <div className="flex h-36 items-center justify-center rounded-3xl border border-white/10 bg-white/[0.03]">
+                          <span className="size-2 animate-ping rounded-full bg-[#f97316]" />
                         </div>
                         <div className="space-y-2 pt-1">
-                          <div className="h-3 w-24 bg-zinc-200 dark:bg-zinc-800 rounded-xs" />
-                          <div className="h-4 w-40 bg-zinc-200 dark:bg-zinc-800 rounded-xs" />
-                          <div className="h-3 w-4/6 bg-zinc-100 dark:bg-zinc-900 rounded-xs" />
+                          <div className="h-3 w-24 rounded-full bg-white/10" />
+                          <div className="h-4 w-40 rounded-full bg-white/10" />
+                          <div className="h-3 w-4/6 rounded-full bg-white/[0.06]" />
                         </div>
                       </div>
                     </div>
 
                     {/* Animated Loader Status Bar */}
                     <div className="py-6 flex flex-col items-center justify-center gap-1.5 text-center">
-                      <div className="flex items-center gap-2 font-mono text-xs text-zinc-700 dark:text-zinc-300">
-                        <RiLoader4Line className="w-4 h-4 animate-spin text-zinc-950 dark:text-zinc-50" />
+                      <div className="flex items-center gap-2 font-mono text-xs text-white/70">
+                        <RiLoader4Line className="size-4 animate-spin text-[#f97316]" />
                         <span>Loading more projects...</span>
                       </div>
-                      <span className="font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
+                      <span className="font-mono text-[10px] text-white/40">
                         {totalMatching - displayedProjects.length} remaining in archive
                       </span>
                     </div>
@@ -385,21 +384,21 @@ export function ProjectsArchiveView({
 
                 {/* End of list banner when all projects are loaded */}
                 {!hasMore && displayedProjects.length >= 10 && (
-                  <div className="py-6 text-center text-[11px] font-mono text-zinc-400 dark:text-zinc-600 border-t border-zinc-100 dark:border-zinc-900 mt-4">
+                  <div className="mt-10 py-6 text-center font-mono text-[11px] text-white/40">
                     All {totalMatching} projects loaded
                   </div>
                 )}
               </div>
             ) : (
               /* Empty State */
-              <div className="p-12 text-center border border-dashed border-zinc-200 dark:border-zinc-800 my-6 space-y-3">
-                <p className="font-mono text-sm text-zinc-600 dark:text-zinc-400">
+              <div className="my-6 space-y-4 rounded-[1.75rem] border border-dashed border-white/10 bg-white/[0.03] p-8 text-center sm:p-12">
+                <p className="font-mono text-sm text-white/60">
                   No projects match your search query &quot;{searchQuery}&quot;
                 </p>
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="px-3 py-1.5 text-xs font-mono border border-zinc-300 dark:border-zinc-700 hover:border-zinc-900 dark:hover:border-zinc-100 rounded-xs transition-colors cursor-pointer"
+                  className="cursor-pointer rounded-full border border-white/15 px-4 py-2 font-mono text-xs text-white transition hover:border-[#f97316]/70 hover:text-[#fdba74]"
                 >
                   Clear search
                 </button>
@@ -407,7 +406,7 @@ export function ProjectsArchiveView({
             )}
           </section>
 
-          <div className="stripe-divider h-8 border-t border-zinc-200 dark:border-zinc-800 w-full" />
+          
         </div>
 
         {/* Footer */}

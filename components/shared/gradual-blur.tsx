@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 interface GradualBlurProps {
   position?: "top" | "bottom";
@@ -25,7 +25,19 @@ export default function GradualBlur({
   className = "",
   tint = "from-[#070712]/80 via-[#070712]/30 to-transparent",
 }: GradualBlurProps) {
+  const [isSmallScreen, setIsSmallScreen] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const update = () => setIsSmallScreen(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  const effectiveLayers = isSmallScreen ? 1 : layers;
+  const effectiveMaxBlur = isSmallScreen ? 12 : maxBlur;
   const blurLayers = useMemo(() => {
+    const layers = effectiveLayers;
+    const maxBlur = effectiveMaxBlur;
     // Generate layered progressive slices with exponential blur distribution
     return Array.from({ length: layers }, (_, i) => {
       const fraction = (i + 1) / layers; // 0.125, 0.25, ..., 1.0
@@ -48,18 +60,24 @@ export default function GradualBlur({
         mask: maskGradient,
       };
     });
-  }, [layers, maxBlur, position]);
+  }, [effectiveLayers, effectiveMaxBlur, position]);
 
   return (
     <div
       aria-hidden="true"
-      style={{ height, opacity }}
+      style={{ height }}
       className={`fixed ${
         position === "top" ? "top-0" : "bottom-0"
-      } inset-x-0 pointer-events-none z-40 overflow-hidden select-none will-change-transform ${className}`}
+      } inset-x-0 pointer-events-none z-40 overflow-hidden select-none ${className}`}
     >
       {/* Smooth Background Tint Gradient */}
       <div
+        style={{
+          opacity,
+          background: isSmallScreen
+            ? "linear-gradient(to bottom, rgba(5,3,8,0.55), rgba(5,3,8,0.25) 55%, transparent)"
+            : undefined,
+        }}
         className={`absolute inset-0 bg-gradient-to-b ${tint} pointer-events-none`}
       />
 
@@ -68,12 +86,13 @@ export default function GradualBlur({
         <div
           key={layer.id}
           style={{
+            opacity,
             backdropFilter: `blur(${layer.blur})`,
             WebkitBackdropFilter: `blur(${layer.blur})`,
             maskImage: layer.mask,
             WebkitMaskImage: layer.mask,
           }}
-          className="absolute inset-0 pointer-events-none transform-gpu"
+          className="absolute inset-0 pointer-events-none"
         />
       ))}
     </div>

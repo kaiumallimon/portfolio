@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { AnimatedButton } from "./animated-button";
+import GradualBlur from "@/components/shared/gradual-blur";
+import StaggeredMenu from "@/components/StaggeredMenu";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useLenis } from "lenis/react";
-import { ThemeToggle } from "@/components/application/theme/theme-toggle";
-import { RiMenuLine, RiArrowRightUpLine, RiCloseLine } from "@remixicon/react";
-import { motion, AnimatePresence } from "framer-motion";
-import { LENIS_NAV_SCROLL_DURATION } from "@/lib/motion";
+import { RiArrowRightUpLine } from "@remixicon/react";
+import { motion } from "framer-motion";
 
 interface HeaderProps {
   onOpenCommand?: () => void;
@@ -17,12 +17,15 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS = [
+  { label: "GitHub", href: "#github", id: "github" },
   { label: "About", href: "#about", id: "about" },
-  { label: "Stack", href: "#stack", id: "stack" },
-  { label: "Experience", href: "#experience", id: "experience" },
+  { label: "Expertise", href: "#stack", id: "stack" },
+  { label: "Education", href: "#education", id: "education" },
+  { label: "Leadership", href: "#experience", id: "experience" },
   { label: "Projects", href: "#projects", id: "projects" },
+  { label: "Capstone", href: "#thesis", id: "thesis" },
   { label: "Recognition", href: "#recognition", id: "recognition" },
-  { label: "Contact", href: "#contact", id: "contact" },
+  { label: "Contact", href: "/contact", id: "contact" },
 ];
 
 export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
@@ -33,7 +36,77 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isFabVisible, setIsFabVisible] = useState(true);
-  const lenis = useLenis();
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("");
+  const [isLightBg, setIsLightBg] = useState(false);
+
+  // FAB: visible at top and while scrolling up, hidden while scrolling down.
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (y <= 80) setIsFabVisible(true);
+      else if (y > lastY + 4) setIsFabVisible(false);
+      else if (y < lastY - 4) setIsFabVisible(true);
+      lastY = y;
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Adaptive header ink: sample the background under the header and
+  // flip foreground to dark on light sections, light on dark ones.
+  useEffect(() => {
+    let frame = 0;
+    const luminanceOf = (el: Element | null): number | null => {
+      let node: Element | null = el;
+      while (node && node !== document.documentElement) {
+        const bg = getComputedStyle(node).backgroundColor;
+        const match = bg.match(/rgba?\(([^)]+)\)/);
+        if (match) {
+          const parts = match[1].split(",").map((v) => parseFloat(v));
+          const alpha = parts.length > 3 ? parts[3] : 1;
+          if (alpha > 0.6) {
+            const [r, g, b] = parts;
+            return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          }
+        }
+        node = node.parentElement;
+      }
+      return null;
+    };
+    const sample = () => {
+      frame = 0;
+      const y = 40;
+      const xs = [0.08, 0.3, 0.5, 0.7, 0.92].map((f) => window.innerWidth * f);
+      let light = 0;
+      let total = 0;
+      for (const x of xs) {
+        const stack = document.elementsFromPoint(x, y);
+        const target = stack.find(
+          (el) => !el.closest("header") && el.tagName !== "CANVAS"
+        );
+        const lum = luminanceOf(target ?? null);
+        if (lum !== null) {
+          total += 1;
+          if (lum > 0.6) light += 1;
+        }
+      }
+      if (total > 0) setIsLightBg(light > total / 2);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(sample);
+    };
+    sample();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
 
   // Smooth scroll to target section with sticky header offset (using Lenis when active)
   const handleSectionScroll = (
@@ -45,19 +118,9 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
       const element = document.getElementById(targetId);
       if (element) {
         const headerOffset = 52;
-        if (lenis) {
-          lenis.scrollTo(element, {
-            offset: -headerOffset,
-            duration: LENIS_NAV_SCROLL_DURATION,
-          });
-        } else {
-          const elementPosition = element.getBoundingClientRect().top;
-          const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: "smooth",
-          });
-        }
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        window.scrollTo({ top: offsetPosition, behavior: "auto" });
 
         window.history.pushState(null, "", `#${targetId}`);
       }
@@ -65,44 +128,10 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
   };
 
   // Mobile navigation handler: closes sheet and smoothly scrolls to section
-  const handleMobileNavClick = (
-    e: React.MouseEvent<HTMLAnchorElement>,
-    targetId: string
-  ) => {
-    if (isHomePage) {
-      e.preventDefault();
-      setMobileMenuOpen(false);
-      // Timeout allows Framer Motion sheet to slide out smoothly before scrolling
-      setTimeout(() => {
-        const element = document.getElementById(targetId);
-        if (element) {
-          const headerOffset = 52;
-          if (lenis) {
-            lenis.scrollTo(element, {
-              offset: -headerOffset,
-              duration: LENIS_NAV_SCROLL_DURATION,
-            });
-          } else {
-            const elementPosition = element.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-            window.scrollTo({
-              top: offsetPosition,
-              behavior: "smooth",
-            });
-          }
-
-          window.history.pushState(null, "", `#${targetId}`);
-        }
-      }, 240);
-    } else {
-      setMobileMenuOpen(false);
-    }
-  };
 
   // Prevent background page scrolling and pause Lenis while mobile menu is open
   useEffect(() => {
     if (mobileMenuOpen) {
-      lenis?.stop();
       const originalOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
       const handleKeyDown = (e: KeyboardEvent) => {
@@ -112,23 +141,15 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
       return () => {
         document.body.style.overflow = originalOverflow;
         window.removeEventListener("keydown", handleKeyDown);
-        lenis?.start();
       };
     }
-  }, [mobileMenuOpen, lenis]);
+  }, [mobileMenuOpen]);
 
   // Smooth scroll back to top when clicking KAL logo on homepage
   const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (isHomePage) {
       e.preventDefault();
-      if (lenis) {
-        lenis.scrollTo(0, { duration: LENIS_NAV_SCROLL_DURATION });
-      } else {
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        });
-      }
+      window.scrollTo({ top: 0, behavior: "auto" });
       window.history.pushState(null, "", "/");
     }
   };
@@ -145,13 +166,66 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
           const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
           window.scrollTo({
             top: offsetPosition,
-            behavior: "smooth",
+            behavior: "auto",
           });
         }
       }, 100);
       return () => clearTimeout(timer);
     }
   }, [isHomePage]);
+
+  useEffect(() => {
+    let target = Math.min(window.scrollY / 160, 1);
+    let current = target;
+    let frame = 0;
+    let running = false;
+
+    const tick = () => {
+      current += (target - current) * 0.14;
+      if (Math.abs(target - current) < 0.001) {
+        current = target;
+        setScrollProgress(current);
+        running = false;
+        return;
+      }
+      setScrollProgress(current);
+      frame = requestAnimationFrame(tick);
+    };
+
+    const update = () => {
+      target = Math.min(Math.max(window.scrollY / 160, 0), 1);
+      if (!running) {
+        running = true;
+        frame = requestAnimationFrame(tick);
+      }
+    };
+
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", update);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      let current = "";
+      for (const item of NAV_ITEMS) {
+        const element = document.getElementById(item.id);
+        if (element) {
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= window.innerHeight / 2 && rect.bottom > 0) {
+            current = item.id;
+          }
+        }
+      }
+      setActiveSection(current);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Auto-hide mobile floating action bar (FAB) on scroll down, show on reverse scroll up or when scroll is at top
   useEffect(() => {
@@ -188,76 +262,109 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-white/85 dark:bg-zinc-950/85 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between">
-          {/* Left: KAL monogram — always visible, smooth scroll to top on homepage */}
-          <div className="flex items-center">
-            <Link
-              href="/"
-              onClick={handleLogoClick}
-              prefetch={false}
-              aria-label="Home"
-              className="font-tiny5 text-xl tracking-[0.2em] pl-[0.2em] text-zinc-950 dark:text-zinc-50 select-none hover:opacity-80 transition-opacity cursor-pointer"
-            >
-              KAL
-            </Link>
-          </div>
-
-          {/* Mobile top-right controls (< md): ThemeToggle only */}
-          <div className="flex md:hidden items-center shrink-0">
-            <ThemeToggle appearance="segmented" size="small" />
-          </div>
-
-          {/* Desktop controls (md: and up): Nav links + Separator + ThemeToggle + Separator + CTA */}
-          <div className="hidden md:flex items-center gap-2 sm:gap-2.5">
-            <nav className="flex items-center gap-4 lg:gap-5 text-xs font-medium text-zinc-600 dark:text-zinc-400 mr-1 sm:mr-1.5">
-              {NAV_ITEMS.map((item) => (
-                <a
-                  key={item.id}
-                  href={isHomePage ? item.href : `/${item.href}`}
-                  onClick={(e) => handleSectionScroll(e, item.id)}
-                  className="hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </nav>
-
-            {/* Vertical Separator */}
-            <div
-              className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 shrink-0"
-              aria-hidden="true"
-            />
-
-            {/* Dark Theme Switcher */}
-            <div className="flex items-center shrink-0">
-              <ThemeToggle appearance="segmented" size="small" />
-            </div>
-
-            {/* Vertical Separator */}
-            {!isContactPage && (
-              <div
-                className="h-4 w-px bg-zinc-200 dark:bg-zinc-800 shrink-0"
-                aria-hidden="true"
-              />
-            )}
-
-            {/* CTA Button: Let's talk pointing to /contact (omitted on /contact) */}
-            {!isContactPage && (
-              <div>
-                <Link
-                  href="/contact"
-                  prefetch={false}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xs bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 font-mono text-xs font-medium transition-colors cursor-pointer select-none group border border-transparent shadow-2xs"
-                >
-                  <span>Let&apos;s talk</span>
-                  <RiArrowRightUpLine className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500 group-hover:text-white dark:group-hover:text-zinc-950 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </Link>
-              </div>
-            )}
-          </div>
+      {!isHomePage && <div aria-hidden="true" className="h-24" />}
+      <GradualBlur
+        position="top"
+        height="5.5rem"
+        layers={12}
+        maxBlur={32}
+        opacity={Math.min(scrollProgress * 1.6, 1)}
+        tint="from-transparent via-transparent to-transparent"
+      />
+      <motion.header initial={{ opacity: 0, y: -16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} className="pointer-events-none fixed inset-x-0 top-4 z-50 mx-auto flex w-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-4 sm:px-6">
+        {/* Left pod: KAL identity */}
+        <div className="pointer-events-auto flex items-center gap-3 py-1.5">
+          <Link
+            href="/"
+            onClick={handleLogoClick}
+            prefetch={false}
+            aria-label="Home"
+            className="group flex cursor-pointer select-none items-center"
+          >
+            <span className={`font-tiny5 text-2xl leading-none tracking-[0.08em] transition-colors duration-300 group-hover:text-[#f97316] ${
+                isLightBg ? "text-zinc-950" : "text-white"
+              }`}>
+              KAL<span className="text-[#f97316]">.</span>
+            </span>
+          </Link>
         </div>
-      </header>
+
+        {/* Center pod: nav pill with sliding active indicator */}
+        <nav className="pointer-events-auto absolute left-1/2 hidden -translate-x-1/2 items-center gap-0.5 rounded-full p-1.5 lg:flex">
+          {NAV_ITEMS.map((item) => {
+            const active = activeSection === item.id || (isContactPage && item.id === "contact");
+            return (
+              <a
+                key={item.id}
+                href={item.id === "contact" ? "/contact" : isHomePage ? item.href : `/${item.href}`}
+                onClick={(e) => handleSectionScroll(e, item.id)}
+                className={`relative block cursor-pointer select-none rounded-full px-3.5 py-1.5 text-xs transition-colors duration-300 ${
+                  active
+                    ? isLightBg
+                      ? "font-semibold text-zinc-950"
+                      : "font-semibold text-white"
+                    : isLightBg
+                      ? "font-medium text-zinc-950/55 hover:text-zinc-950"
+                      : "font-medium text-white/55 hover:text-white"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="active-nav-indicator"
+                    transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    className={`absolute inset-0 overflow-hidden rounded-full border border-[#f97316]/40 shadow-md shadow-[#f97316]/20 backdrop-blur-xl transition-colors duration-300 ${
+                      isLightBg ? "bg-white/85" : "bg-zinc-900/85"
+                    }`}
+                  >
+                    <span className="pointer-events-none absolute inset-x-2 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                    <span className="pointer-events-none absolute inset-x-2 -bottom-px h-[1.5px] bg-gradient-to-r from-transparent via-[#f97316] to-transparent shadow-[0_0_8px_#f97316]" />
+                  </motion.span>
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Right pod: CTA */}
+        <div className="pointer-events-auto hidden items-center sm:flex">
+            <AnimatedButton
+              href="/contact"
+              prefetch={false}
+              icon={RiArrowRightUpLine}
+              availability
+              className={`gap-2.5 py-1 pl-5 pr-1.5 text-xs [&>span:first-child]:right-1.5 [&>span:first-child]:size-7 [&>span:last-child]:size-7 ${
+                isLightBg ? "bg-zinc-950 text-white [&>span:last-child]:bg-white [&>span:last-child]:text-zinc-950" : ""
+              }`}
+            >
+              Let&apos;s talk
+            </AnimatedButton>
+        </div>
+      </motion.header>
+      <div className="pointer-events-none fixed inset-0 z-[65] sm:hidden">
+        <StaggeredMenu
+          position="right"
+          colors={["#431407", "#9a3412", "#f97316"]}
+          items={NAV_ITEMS.map((item) => ({
+            label: item.label,
+            ariaLabel: `Go to ${item.label}`,
+            link: item.id === "contact" ? "/contact" : isHomePage ? item.href : `/${item.href}`,
+          }))}
+          socialItems={[
+            { label: "GitHub", link: "https://github.com/kaiumallimon" },
+            { label: "LinkedIn", link: "https://linkedin.com/in/kaiumallimon" },
+          ]}
+          displaySocials
+          displayItemNumbering
+          menuButtonColor="#fff"
+          openMenuButtonColor="#fff"
+          accentColor="#f97316"
+          isFixed={false}
+          changeMenuColorOnOpen={false}
+          onMenuOpen={() => setMobileMenuOpen(true)}
+          onMenuClose={() => setMobileMenuOpen(false)}
+        />
+      </div>
 
       {/* Floating Mobile Bottom Navigation Dock (< md; omitted on /contact) */}
       {!isContactPage && (
@@ -268,132 +375,20 @@ export function MonochromeHeader({ hideFab = false }: HeaderProps = {}) {
               : "translate-y-20 opacity-0 pointer-events-none"
           }`}
         >
-          <div className="flex items-center h-10 px-2 rounded-full bg-zinc-950/70 dark:bg-white/15 backdrop-blur-xl shadow-2xl shadow-black/20 dark:shadow-black/50 text-zinc-100 select-none">
+          <div className="flex items-center select-none">
             {/* CTA: Let's talk */}
             <Link
               href="/contact"
               prefetch={false}
-              className="flex items-center gap-1.5 pl-3 pr-2.5 py-1.5 text-xs text-zinc-200 hover:text-white dark:text-zinc-100 dark:hover:text-white transition-colors cursor-pointer group"
+              className="group flex cursor-pointer items-center gap-2 rounded-full border border-white/25 bg-white/[0.08] py-3 pl-6 pr-5 shadow-[0_18px_50px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-saturate-150 text-sm font-semibold text-white backdrop-blur-xl transition hover:border-white/40 hover:bg-white/[0.14]"
               aria-label="Contact / Let's talk"
             >
-              <span className="font-mono text-xs font-medium">Let&apos;s talk</span>
-              <RiArrowRightUpLine className="size-3.5 text-zinc-400 group-hover:text-white dark:text-zinc-300 dark:group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+              <span>Let&apos;s talk</span>
+              <RiArrowRightUpLine className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
-
-            {/* Hairline Separator */}
-            <div className="h-4 w-px bg-zinc-700/80 dark:bg-white/20 shrink-0 mx-0.5" aria-hidden="true" />
-
-            {/* Hamburger / Menu Sheet Trigger */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(true)}
-              className="flex items-center justify-center size-8 rounded-full text-zinc-300 hover:text-white dark:text-zinc-200 dark:hover:text-white hover:bg-white/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
-              aria-label="Open navigation menu"
-            >
-              <RiMenuLine className="size-4" />
-            </button>
           </div>
         </div>
       )}
-
-      {/* Mobile Navigation Sheet Drawer (Framer Motion) */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <div className="fixed inset-0 z-50 overflow-hidden md:hidden">
-            {/* Backdrop Overlay */}
-            <motion.div
-              key="mobile-nav-backdrop"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.24, ease: "easeInOut" }}
-              onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-              aria-hidden="true"
-            />
-
-            {/* Sidebar Sheet Drawer */}
-            <motion.aside
-              key="mobile-nav-sheet"
-              role="dialog"
-              aria-modal="true"
-              aria-label="Navigation Menu"
-              data-lenis-prevent
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{
-                type: "spring",
-                damping: 30,
-                stiffness: 280,
-                mass: 0.8,
-              }}
-              className="fixed inset-y-0 right-0 w-[280px] sm:w-[320px] bg-white dark:bg-zinc-950 border-l border-zinc-200 dark:border-zinc-800 p-6 flex flex-col justify-between z-50 shadow-2xl"
-            >
-              <div>
-                <div className="flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800 pb-4">
-                  <Link
-                    href="/"
-                    onClick={(e) => {
-                      setMobileMenuOpen(false);
-                      handleLogoClick(e);
-                    }}
-                    prefetch={false}
-                    className="font-tiny5 text-2xl tracking-[0.2em] pl-[0.2em] text-zinc-950 dark:text-zinc-50 select-none hover:opacity-80 transition-opacity"
-                  >
-                    KAL
-                  </Link>
-
-                  {/* Close button */}
-                  <button
-                    type="button"
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="p-1 rounded-xs text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-                    aria-label="Close navigation menu"
-                  >
-                    <RiCloseLine className="size-5" />
-                  </button>
-                </div>
-
-                {/* Sequential section navigation links */}
-                <nav className="flex flex-col space-y-1.5 pt-6">
-                  {NAV_ITEMS.map((item, index) => (
-                    <a
-                      key={item.id}
-                      href={isHomePage ? item.href : `/${item.href}`}
-                      onClick={(e) => handleMobileNavClick(e, item.id)}
-                      className="flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-mono text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors group cursor-pointer"
-                    >
-                      <span className="flex items-center gap-3">
-                        <span className="text-[11px] text-zinc-400 dark:text-zinc-600 font-mono">
-                          0{index + 1}
-                        </span>
-                        <span className="font-medium text-zinc-800 dark:text-zinc-200 group-hover:text-zinc-950 dark:group-hover:text-zinc-50">
-                          {item.label}
-                        </span>
-                      </span>
-                      <span className="text-xs text-zinc-400 dark:text-zinc-600 group-hover:text-zinc-950 dark:group-hover:text-zinc-100 group-hover:translate-x-0.5 transition-all">
-                        →
-                      </span>
-                    </a>
-                  ))}
-                </nav>
-              </div>
-
-              {/* Footer Info */}
-              <div className="pt-6 border-t border-zinc-200 dark:border-zinc-800 space-y-2 font-mono text-xs text-zinc-500">
-                <div className="flex items-center gap-2">
-                  <span className="size-1.5 rounded-full bg-emerald-500" />
-                  <span className="text-zinc-700 dark:text-zinc-300 text-[11px]">Available for work</span>
-                </div>
-                <div className="text-[10px] text-zinc-400 dark:text-zinc-500">
-                  Kaium Al Limon // Full-Stack
-                </div>
-              </div>
-            </motion.aside>
-          </div>
-        )}
-      </AnimatePresence>
     </>
   );
 }

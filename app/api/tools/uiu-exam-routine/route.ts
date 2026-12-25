@@ -28,7 +28,7 @@ export async function POST(req: NextRequest) {
     const data = await response.json();
     console.log("Exam Routine Data:", data);
     return NextResponse.json(data);
-  } catch (error) {
+  } catch {
     return NextResponse.json({ error: "Internal Server Error" }, { status: 500 });
   }
 }

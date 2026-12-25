@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useCallback, useMemo, useState } from 'react';
+import React, { useEffect, useRef, useCallback, useMemo, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 
 export interface TargetCursorProps {
@@ -28,7 +28,17 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
   const tickerFnRef = useRef<(() => void) | null>(null);
   const activeStrengthRef = useRef({ current: 0 });
 
-  const [canRender, setCanRender] = useState(false);
+  const canRender = useSyncExternalStore(
+    () => () => {},
+    () => {
+      const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+      const isSmallScreen = window.innerWidth <= 768;
+      const userAgent = navigator.userAgent || navigator.vendor || (window as Window & { opera?: string }).opera || '';
+      const isMobileUserAgent = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(userAgent.toLowerCase());
+      return !((hasTouchScreen && isSmallScreen) || isMobileUserAgent);
+    },
+    () => false
+  );
 
   const constants = useMemo(() => ({ borderWidth: 2, cornerSize: 10 }), []);
 
@@ -37,18 +47,6 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
     gsap.to(cursorRef.current, { x, y, duration: 0.12, ease: 'power3.out' });
   }, []);
 
-  useEffect(() => {
-    const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-    const isSmallScreen = window.innerWidth <= 768;
-    const userAgent = navigator.userAgent || navigator.vendor || (window as Window & { opera?: string }).opera || '';
-    const mobileRegex = /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i;
-    const isMobileUserAgent = mobileRegex.test(userAgent.toLowerCase());
-    const isMobile = (hasTouchScreen && isSmallScreen) || isMobileUserAgent;
-
-    if (!isMobile) {
-      setCanRender(true);
-    }
-  }, []);
 
   useEffect(() => {
     if (!canRender || !cursorRef.current) return;
@@ -59,6 +57,7 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
     }
 
     const cursor = cursorRef.current;
+    const activeStrength = activeStrengthRef.current;
     cornersRef.current = cursor.querySelectorAll<HTMLDivElement>('.target-cursor-corner');
 
     let activeTarget: Element | null = null;
@@ -272,7 +271,7 @@ const TargetCursor: React.FC<TargetCursorProps> = ({
       document.body.style.cursor = originalCursor;
       isActiveRef.current = false;
       targetCornerPositionsRef.current = null;
-      activeStrengthRef.current.current = 0;
+      activeStrength.current = 0;
     };
   }, [targetSelector, spinDuration, moveCursor, constants, hideDefaultCursor, canRender, hoverDuration, parallaxOn]);
 

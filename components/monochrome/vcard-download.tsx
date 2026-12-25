@@ -17,7 +17,7 @@ export function VCardDownload({
   email = "kaiumallimon@gmail.com",
   phone = "+880 1738 439 423",
   title = "Full-Stack & Design Engineer",
-  url = "https://kaiumallimon.tech",
+  url = "https://kaiumallimon.vercel.app",
   location = "Dhaka, Bangladesh",
 }: VCardProps) {
   const downloadVCard = () => {

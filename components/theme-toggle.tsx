@@ -2,18 +2,14 @@
 
 import * as React from "react"
 import { useTheme } from "next-themes"
-import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Moon, Sun, Monitor } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useMounted } from "@/hooks/use-mounted"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = useMounted()
 
   if (!mounted) {
     return null
