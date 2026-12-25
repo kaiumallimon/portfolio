@@ -147,8 +147,8 @@ export const fallbackProjects: Partial<IProject>[] = [
       "Fully managable modern portfolio website made by Next.js.",
     short_details:
       "Fully managable modern portfolio website made by Next.js.",
-    tags: ["Next.js", "Supabase", "reCaptcha", "Framer", "Shadcn"],
-    technologies: ["Next.js", "Supabase", "reCaptcha", "Framer", "Shadcn"],
+    tags: ["Next.js", "MongoDB", "TypeScript", "Framer Motion", "Tailwind CSS"],
+    technologies: ["Next.js", "MongoDB", "TypeScript", "Framer Motion", "Tailwind CSS"],
     demoUrl: "https://www.kaiumallimon.tech",
     live_url: "https://www.kaiumallimon.tech",
     githubUrl: "https://github.com/kaiumallimon/portfolio",
