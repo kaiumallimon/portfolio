@@ -145,7 +145,7 @@ export function MonochromeMainPage({
         {/* Sticky Header — receives coverRef to drive KAL scroll animation */}
         <MonochromeHeader
           onOpenCommand={() => setCommandOpen(true)}
-          starsCount={gitHubStats?.totalStars || 22}
+          starsCount={gitHubStats?.totalStars}
           coverRef={coverRef}
         />
 
@@ -163,7 +163,7 @@ export function MonochromeMainPage({
           <MonochromeAbout />
 
           {/* 4. Community Stats */}
-          <MonochromeCommunityStats />
+          <MonochromeCommunityStats githubStars={gitHubStats?.totalStars} />
 
           {/* 5. Stack */}
           <MonochromeSkills skills={skills} />

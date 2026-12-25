@@ -3,15 +3,18 @@
 import React from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { CountUp, EASE_OUT, DURATION_NORMAL } from "@/lib/motion";
+import { SITE_STATS } from "@/lib/site-stats";
 
-export function MonochromeCommunityStats() {
+export function MonochromeCommunityStats({ githubStars }: { githubStars?: number | null }) {
   const shouldReduceMotion = useReducedMotion();
 
   const stats = [
-    { label: "Years in Software Development", value: "3+" },
-    { label: "Competitions", value: "4" },
-    { label: "Wins & Top 3s", value: "4" },
-    { label: "GitHub Stars", value: "22" },
+    { label: "Years in Software Development", value: SITE_STATS.yearsInSoftwareDevelopment },
+    { label: "Competitions", value: SITE_STATS.competitions },
+    { label: "Wins & Top 3s", value: SITE_STATS.winsAndTop3s },
+    ...(typeof githubStars === "number"
+      ? [{ label: "GitHub Stars", value: String(githubStars) }]
+      : []),
   ];
 
   const containerVariants = {
