@@ -3,7 +3,7 @@ import Link from "next/link";
 import dynamicImport from "next/dynamic";
 import { MonochromeHeader } from "@/components/monochrome/header";
 import { getSiteSettings } from "@/lib/data-service";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, OG_IMAGE } from "@/lib/site";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import {
   RiFilePdf2Line,
@@ -24,10 +24,10 @@ const MonochromeFooter = dynamicImport(
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const title = "Thesis & Defense Project: COSMOS-ITS — Kaium Al Limon";
+  const title = "Capstone: COSMOS-ITS — Kaium Al Limon";
   const description =
     "Collaborative Orchestration System for Multi-Agent Optimization and Synthesis for Intelligent Tutoring Systems. B.Sc. Capstone Defense at United International University.";
-  const ogImageUrl = `${SITE_URL}/og-image.png`;
+  const ogImageUrl = OG_IMAGE.url;
 
   return {
     title,
@@ -43,21 +43,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       siteName: "Kaium Al Limon Portfolio",
       images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-          type: "image/png",
-        },
+        { ...OG_IMAGE, alt: title },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      site: "@kaiumallimon",
-      creator: "@kaiumallimon",
       images: [ogImageUrl],
     },
   };

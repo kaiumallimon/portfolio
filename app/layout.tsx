@@ -4,20 +4,16 @@ import Script from "next/script";
 import { Suspense } from "react";
 import { bricolage, ubuntuMonoFont, displayFont, instrumentSerif, tiny5 } from "@/lib/fonts";
 import { getSiteSettings } from "@/lib/data-service";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_TITLE, SITE_DESCRIPTION, OG_IMAGE } from "@/lib/site";
 import GAListener from "@/lib/ga-listener";
 import { JsonLd } from "@/components/seo/json-ld";
 import { InverseCursor } from "@/components/monochrome/inverse-cursor";
 import ClickSpark from "@/components/ClickSpark";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const settings = await getSiteSettings();
-  const title = `${settings?.name || "Kaium Al Limon"} — ${settings?.title || "Full-Stack & Design Engineer"}`;
-  const description =
-    settings?.headline ||
-    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science graduate of UIU.";
-
-  const ogImageUrl = `${SITE_URL}/og-image.png`;
+  const title = SITE_TITLE;
+  const description = SITE_DESCRIPTION;
+  const ogImageUrl = OG_IMAGE.url;
 
   return {
     metadataBase: new URL(SITE_URL),
@@ -28,18 +24,20 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: [
       "Kaium Al Limon",
-      "Full-Stack Developer",
-      "Design Engineer",
+      "Product Engineer",
       "Software Engineer",
       "Flutter Developer",
+      "Dart",
       "Next.js Developer",
-      "FastAPI",
-      "TypeScript",
       "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
       "MongoDB",
       "PostgreSQL",
-      "Docker",
-      "Distributed Systems",
+      "MySQL",
+      "Firebase",
+      "Supabase",
       "UI/UX Design",
       "United International University",
       "UIU",
@@ -72,21 +70,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       siteName: "Kaium Al Limon Portfolio",
       images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: "Kaium Al Limon — Full-Stack & Design Engineer",
-          type: "image/png",
-        },
+        { ...OG_IMAGE },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      site: "@kaiumallimon",
-      creator: "@kaiumallimon",
       images: [ogImageUrl],
     },
     icons: {

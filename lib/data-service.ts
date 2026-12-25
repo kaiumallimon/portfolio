@@ -31,10 +31,10 @@ export interface IAchievementItem {
 // Fallback site settings populated with authentic live data
 export const fallbackSiteSettings: ISiteSettings = {
   name: "Kaium Al Limon",
-  title: "Full-Stack Software Engineer",
+  title: "Product Engineer",
   headline:
-    "Building high-performance mobile & web experiences engineered to scale.",
-  bio: "Computer Science & Engineering graduate of United International University (UIU), Dhaka. Focused on fluid Flutter mobile applications, modern Next.js web platforms, and resilient backends built with FastAPI and Node.js + Express. Former Head of Software & Innovation at UIU App Forum and 4-time UIU CSE Project Show award winner.",
+    "I own the product from first sketch to final release.",
+  bio: "Computer Science & Engineering graduate of United International University (UIU), Dhaka. Focused on fluid Flutter mobile applications, modern Next.js web platforms, and the backends behind them built with Node.js. Former Head of Software & Innovation at UIU App Forum and 4-time UIU CSE Project Show award winner.",
   email: "kalimon291@gmail.com",
   phone: "+880 1738 439 423",
   location: "Dhaka, Bangladesh",

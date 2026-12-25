@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { ProjectsArchiveView } from "@/components/monochrome/projects-archive-view";
 import { getProjects, getPaginatedProjects, getSiteSettings } from "@/lib/data-service";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, OG_IMAGE } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const projects = await getProjects();
   const title = `Projects Archive (${projects.length}) — Kaium Al Limon`;
   const description =
-    "Curated archive of production mobile applications, high-speed web platforms, APIs, and open-source contributions.";
-  const ogImageUrl = `${SITE_URL}/og-image.png`;
+    "Every build in one place: Flutter apps, Next.js platforms, desktop tools, and open-source packages by Kaium Al Limon.";
+  const ogImageUrl = OG_IMAGE.url;
 
   return {
     title,
@@ -26,21 +26,13 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       siteName: "Kaium Al Limon Portfolio",
       images: [
-        {
-          url: ogImageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-          type: "image/png",
-        },
+        { ...OG_IMAGE, alt: title },
       ],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      site: "@kaiumallimon",
-      creator: "@kaiumallimon",
       images: [ogImageUrl],
     },
   };

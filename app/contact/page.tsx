@@ -4,7 +4,7 @@ import { RiGithubLine, RiLinkedinLine } from "@remixicon/react";
 import { MonochromeHeader } from "@/components/monochrome/header";
 import { MonochromeFooter } from "@/components/monochrome/footer";
 import { getSiteSettings } from "@/lib/data-service";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, OG_IMAGE } from "@/lib/site";
 import { ContactForm } from "./contact-form";
 import GradientASCII from "@/components/GradientASCII";
 import { Reveal } from "@/components/monochrome/reveal";
@@ -12,8 +12,8 @@ import BlurText from "@/components/BlurText";
 
 const title = "Contact — Kaium Al Limon";
 const description =
-  "Contact Kaium Al Limon about software engineering roles, freelance projects, and collaboration.";
-const ogImageUrl = `${SITE_URL}/og-image.png`;
+  "Contact Kaium Al Limon, product engineer in Dhaka, about software engineering roles and product work — Flutter, Next.js, and everything between sketch and release.";
+const ogImageUrl = OG_IMAGE.url;
 
 export const metadata: Metadata = {
   title,
@@ -26,14 +26,12 @@ export const metadata: Metadata = {
     title,
     description,
     siteName: "Kaium Al Limon Portfolio",
-    images: [{ url: ogImageUrl, width: 1200, height: 630, alt: title, type: "image/png" }],
+    images: [{ ...OG_IMAGE, alt: title }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    site: "@kaiumallimon",
-    creator: "@kaiumallimon",
     images: [ogImageUrl],
   },
 };
