@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ComponentType } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, Calendar, Code2, Sparkles, Layers, Terminal, GitFork, Cpu } from 'lucide-react';
+import { BarChart3, Calendar, Code2, Layers } from 'lucide-react';
 import {
   SiDart,
   SiTypescript,
@@ -228,7 +228,6 @@ export default function LanguageBreakdown() {
         ) : (
           <div
             data-gsap-card
-            ref={cardTilt.ref}
             onMouseMove={cardTilt.handleMouseMove}
             onMouseLeave={cardTilt.handleMouseLeave}
             className="perspective-1000"

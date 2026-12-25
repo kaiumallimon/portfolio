@@ -1,6 +1,6 @@
 "use client";
 
-import { GraduationCap, Award, Book, Zap, Cpu, Server, ShieldCheck, MapPin, Globe, Sparkles, Mail, ArrowUpRight } from "lucide-react";
+import { GraduationCap, Award, Book, Zap, Cpu, Server, ShieldCheck, MapPin, Sparkles, ArrowUpRight } from "lucide-react";
 import { FaGithub, FaLinkedin, FaFacebook } from "react-icons/fa";
 import { MdEmail } from "react-icons/md";
 import { motion } from "framer-motion";
@@ -59,11 +59,10 @@ function MagneticSocialLink({
   icon: ComponentType<{ size?: number; className?: string }>;
   label: string;
 }) {
-  const { ref, x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.35);
+  const { x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.35);
 
   return (
     <div
-      ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="inline-block"
@@ -123,7 +122,6 @@ export default function HomeAboutSection({
         {/* Left Column (7 cols): Editorial Narrative & Core Engineering Pillars */}
         <div
           data-gsap-card
-          ref={bioTilt.ref}
           onMouseMove={bioTilt.handleMouseMove}
           onMouseLeave={bioTilt.handleMouseLeave}
           className="lg:col-span-7 flex flex-col justify-between perspective-1000"
@@ -199,7 +197,7 @@ export default function HomeAboutSection({
             {/* Bottom Social & Connect Strip */}
             <div className="pt-8 mt-6 border-t border-white/8 flex flex-wrap items-center justify-between gap-4 relative z-10">
               <div>
-                <p className="text-xs font-medium text-white tracking-tight">Let's build something exceptional</p>
+                <p className="text-xs font-medium text-white tracking-tight">Let&apos;s build something exceptional</p>
                 <p className="text-[11px] text-slate-400">Open for opportunities & collaborations</p>
               </div>
 
@@ -219,7 +217,6 @@ export default function HomeAboutSection({
           {/* Education Glass Card */}
           <div
             data-gsap-card
-            ref={eduTilt.ref}
             onMouseMove={eduTilt.handleMouseMove}
             onMouseLeave={eduTilt.handleMouseLeave}
             className="perspective-1000 flex-1"
@@ -285,7 +282,6 @@ export default function HomeAboutSection({
           {/* Location & Status Telemetry Card */}
           <div
             data-gsap-card
-            ref={locTilt.ref}
             onMouseMove={locTilt.handleMouseMove}
             onMouseLeave={locTilt.handleMouseLeave}
             className="perspective-1000"

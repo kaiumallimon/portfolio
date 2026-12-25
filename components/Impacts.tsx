@@ -92,7 +92,6 @@ function MetricBentoCard({ metric }: { metric: MetricCard }) {
   return (
     <ScrollRevealStaggerItem className={cn(metric.bento, "h-full")}>
       <div
-        ref={tilt.ref}
         onMouseMove={tilt.handleMouseMove}
         onMouseLeave={tilt.handleMouseLeave}
         className="h-full perspective-1000"

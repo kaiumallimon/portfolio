@@ -355,15 +355,13 @@ export function CountUp({
 // Legacy Physics Hooks (Maintained for backward compatibility)
 // ============================================================================
 export function useMagnetic(strength = 0.35) {
-  const ref = useRef<HTMLDivElement | null>(null);
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
   const x = useSpring(rawX, { stiffness: 220, damping: 16, mass: 0.5 });
   const y = useSpring(rawY, { stiffness: 220, damping: 16, mass: 0.5 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
     rawX.set((e.clientX - centerX) * strength);
@@ -375,11 +373,11 @@ export function useMagnetic(strength = 0.35) {
     rawY.set(0);
   };
 
-  return { ref, x, y, handleMouseMove, handleMouseLeave };
+  return { x, y, handleMouseMove, handleMouseLeave };
 }
 
 export function use3DTilt({ maxTilt = 10, scale = 1.02 } = {}) {
-  const ref = useRef<HTMLDivElement | null>(null);
+  // Geometry comes from the event target so nothing reads a ref during render.
   const rawRotateX = useMotionValue(0);
   const rawRotateY = useMotionValue(0);
   const rawScale = useMotionValue(1);
@@ -389,8 +387,7 @@ export function use3DTilt({ maxTilt = 10, scale = 1.02 } = {}) {
   const cardScale = useSpring(rawScale, { stiffness: 300, damping: 22 });
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
+    const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
     const centerX = rect.width / 2;
@@ -407,7 +404,6 @@ export function use3DTilt({ maxTilt = 10, scale = 1.02 } = {}) {
   };
 
   return {
-    ref,
     rotateX,
     rotateY,
     scale: cardScale,

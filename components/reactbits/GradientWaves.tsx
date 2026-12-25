@@ -223,27 +223,27 @@ const GradientWaves: React.FC<GradientWavesProps> = ({
         uniforms: {
           iTime: { value: 0 },
           iResolution: { value: new Float32Array([1, 1]) },
-          uSpeed: { value: speed },
-          uAmplitude: { value: amplitude },
-          uWaveScale: { value: waveScale },
-          uWaveRatio: { value: waveRatio },
-          uSwell: { value: swell },
-          uTurbulence: { value: turbulence },
-          uTilt: { value: tilt },
-          uZoom: { value: zoom },
-          uHeight: { value: height },
-          uFogDepth: { value: fogDepth },
-          uSteps: { value: detailToSteps(detail) },
-          uBrightness: { value: brightness },
-          uOpacity: { value: opacity },
-          uGrain: { value: grain ? 1.0 : 0.0 },
-          uGrainIntensity: { value: grainIntensity },
+          uSpeed: { value: 0.38 },
+          uAmplitude: { value: 2.6 },
+          uWaveScale: { value: 0.6 },
+          uWaveRatio: { value: 0.9 },
+          uSwell: { value: 32 },
+          uTurbulence: { value: 20 },
+          uTilt: { value: 1.12 },
+          uZoom: { value: 1.0 },
+          uHeight: { value: 5.2 },
+          uFogDepth: { value: 18 },
+          uSteps: { value: detailToSteps("medium") },
+          uBrightness: { value: 1.2 },
+          uOpacity: { value: 0.95 },
+          uGrain: { value: 1.0 },
+          uGrainIntensity: { value: 0.04 },
           uMouse: { value: new Float32Array([0.5, 0.5]) },
-          uParallax: { value: parallaxStrength },
-          uEnableMouse: { value: mouseInteraction },
-          uHorizonColor: { value: new Float32Array(hexToRgb(horizonColor)) },
-          uWaveColor: { value: new Float32Array(hexToRgb(waveColor)) },
-          uCrestColor: { value: new Float32Array(hexToRgb(crestColor)) },
+          uParallax: { value: 0.5 },
+          uEnableMouse: { value: true },
+          uHorizonColor: { value: new Float32Array(hexToRgb("#1e1b4b")) },
+          uWaveColor: { value: new Float32Array(hexToRgb("#6366f1")) },
+          uCrestColor: { value: new Float32Array(hexToRgb("#38bdf8")) },
         },
       });
 
@@ -313,7 +313,7 @@ const GradientWaves: React.FC<GradientWavesProps> = ({
       io = new IntersectionObserver(
         ([entry]) => {
           isVisible = entry.isIntersecting;
-          isVisible ? tryStart() : tryStop();
+          if (isVisible) tryStart(); else tryStop();
         },
         { threshold: 0 }
       );
@@ -321,7 +321,7 @@ const GradientWaves: React.FC<GradientWavesProps> = ({
 
       const onVisibility = () => {
         isPageVisible = !document.hidden;
-        isPageVisible ? tryStart() : tryStop();
+        if (isPageVisible) tryStart(); else tryStop();
       };
       document.addEventListener("visibilitychange", onVisibility);
 
@@ -351,7 +351,7 @@ const GradientWaves: React.FC<GradientWavesProps> = ({
     const ctx = ctxMap.get(container);
     if (!ctx) return;
     const { program } = ctx;
-    const u = program.uniforms as Record<string, { value: any }>;
+    const u = program.uniforms as Record<string, { value: unknown }>;
 
     enableMouseRef.current = mouseInteraction;
 

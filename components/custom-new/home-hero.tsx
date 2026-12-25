@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { ArrowDown, ArrowUpRight, Download, Loader2, Sparkles, Code2 } from "lucide-react";
+import { ArrowUpRight, Download, Loader2, Sparkles, Code2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import {
@@ -33,7 +33,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import GradientWaves from "@/components/reactbits/GradientWaves";
 import type { SiteSettings, SkillCategory } from "@/types/content";
-import { springs, useMagnetic } from "@/lib/motion";
+import { springs } from "@/lib/motion";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -153,8 +153,6 @@ export default function HomeHero({
   const marqueeRef = useRef<HTMLDivElement>(null);
 
   const [downloading, setDownloading] = useState(false);
-  const downloadMagnetic = useMagnetic(0.25);
-  const workMagnetic = useMagnetic(0.25);
 
   const allSkillNames = skills && skills.length > 0
     ? Array.from(new Set(skills.flatMap((cat) => cat.skills.map((s) => s.name))))

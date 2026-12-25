@@ -22,7 +22,7 @@ function getMockupVariant(
   return "web_dashboard";
 }
 
-export function DeviceMockup({ type, category, title, slug }: DeviceMockupProps) {
+export function DeviceMockup({ type, category, title }: DeviceMockupProps) {
   const variant = getMockupVariant(category, type);
 
   // Common background grid wrapper

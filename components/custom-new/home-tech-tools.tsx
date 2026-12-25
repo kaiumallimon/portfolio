@@ -75,7 +75,6 @@ function BentoSkillCard({
   return (
     <div
       data-gsap-card
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className={`perspective-1000 ${span}`}

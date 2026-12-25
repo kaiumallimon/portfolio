@@ -351,7 +351,7 @@ export async function getResumeUrl(): Promise<string | null> {
       .limit(1)
       .maybeSingle();
     if (error) throw error;
-    return (data?.resume_url as string) ?? null;
+    return (data as { resume_url?: string } | null)?.resume_url ?? null;
   }, null);
 }
 
@@ -403,7 +403,7 @@ export async function getContactMessages(): Promise<ContactMessage[]> {
   return (data as ContactMessage[]) ?? [];
 }
 
-export async function getSystemActivities(limit = 10): Promise<any[]> {
+export async function getSystemActivities(limit = 10): Promise<Record<string, unknown>[]> {
   return safeQuery(async () => {
     const supabase = getServerSupabase();
     const { data, error } = await supabase
@@ -412,7 +412,7 @@ export async function getSystemActivities(limit = 10): Promise<any[]> {
       .order("created_at", { ascending: false })
       .limit(limit);
     if (error) throw error;
-    return data ?? [];
+    return (data as Record<string, unknown>[]) ?? [];
   }, []);
 }
 
@@ -428,7 +428,7 @@ export async function getSystemActivitiesPaginated({
   q?: string;
   type?: string;
   status?: string;
-}): Promise<{ activities: any[]; total: number }> {
+}): Promise<{ activities: Record<string, unknown>[]; total: number }> {
   return safeQuery(async () => {
     const supabase = getServerSupabase();
     const from = (page - 1) * size;
@@ -463,7 +463,7 @@ export async function getSystemActivitiesPaginated({
 
     const { data, error, count } = await query.range(from, to);
     if (error) throw error;
-    return { activities: (data as any[]) ?? [], total: count ?? 0 };
+    return { activities: (data as Record<string, unknown>[]) ?? [], total: count ?? 0 };
   }, { activities: [], total: 0 });
 }
 

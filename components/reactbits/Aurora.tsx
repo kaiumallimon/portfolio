@@ -165,7 +165,7 @@ export default function Aurora({
       window.addEventListener("resize", resize);
       resize();
 
-      let startTime = performance.now();
+      const startTime = performance.now();
 
       const update = (now: number) => {
         const elapsed = (now - startTime) * 0.001;

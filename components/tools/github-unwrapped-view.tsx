@@ -71,7 +71,7 @@ export default function GithubUnwrappedView() {
       }
       const result = await response.json();
       setData(result);
-    } catch (err) {
+    } catch {
       setError("Failed to fetch GitHub data. Please check the username and try again.");
     } finally {
       setLoading(false);

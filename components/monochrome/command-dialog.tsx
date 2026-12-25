@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { Command } from "cmdk";
 import {
@@ -21,6 +22,7 @@ interface CommandDialogProps {
 }
 
 export function MonochromeCommandDialog({ open, onOpenChange }: CommandDialogProps) {
+  const router = useRouter();
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
@@ -124,21 +126,21 @@ export function MonochromeCommandDialog({ open, onOpenChange }: CommandDialogPro
 
             <Command.Group heading="Tools & Utilities" className="text-[10px] uppercase text-zinc-400 px-2 py-1 font-semibold pt-2">
               <Command.Item
-                onSelect={() => runAction(() => { window.location.href = "/tools/uiu-exam-routine"; })}
+                onSelect={() => runAction(() => { router.push("/tools/uiu-exam-routine"); })}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 cursor-pointer"
               >
                 <RiTerminalBoxLine className="w-3.5 h-3.5 text-zinc-400" />
                 <span>Launch UIU Routine Finder</span>
               </Command.Item>
               <Command.Item
-                onSelect={() => runAction(() => { window.location.href = "/tools/github-unwrapped"; })}
+                onSelect={() => runAction(() => { router.push("/tools/github-unwrapped"); })}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 cursor-pointer"
               >
                 <RiTerminalBoxLine className="w-3.5 h-3.5 text-zinc-400" />
                 <span>Launch GitHub Unwrapped</span>
               </Command.Item>
               <Command.Item
-                onSelect={() => runAction(() => { window.location.href = "/tools/uiu-cgpa-calculator"; })}
+                onSelect={() => runAction(() => { router.push("/tools/uiu-cgpa-calculator"); })}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 cursor-pointer"
               >
                 <RiTerminalBoxLine className="w-3.5 h-3.5 text-zinc-400" />

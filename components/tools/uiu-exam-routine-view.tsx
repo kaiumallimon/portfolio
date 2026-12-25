@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -99,8 +101,8 @@ export default function UIUExamRoutineView() {
       const data: ExamRoutineResponse = await response.json();
 
       setRoutineResponse(data);
-    } catch (err: any) {
-      setError(err.message || "An error occurred");
+    } catch (err) {
+      setError((err instanceof Error ? err.message : "") || "An error occurred");
     } finally {
       setLoading(false);
     }
@@ -139,7 +141,7 @@ export default function UIUExamRoutineView() {
       link.download = `uiu-exam-routine-${studentID}.png`;
       link.href = dataUrl;
       link.click();
-    } catch (err) {
+    } catch {
       setError("Failed to generate image. Please try again.");
       setTimeout(() => setError(null), 3000);
     } finally {
@@ -350,7 +352,7 @@ export default function UIUExamRoutineView() {
                     <div className="flex flex-col md:flex-row items-start md:items-center gap-4 md:gap-6">
                       <div className="relative shrink-0">
                         {routineResponse.profile.image_url && !imageError && !snapshotMode ? (
-                          <img
+                          <Image
                             src={routineResponse.profile.image_url}
                             alt={routineResponse.profile.name}
                             width={64}

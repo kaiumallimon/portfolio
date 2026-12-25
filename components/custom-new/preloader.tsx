@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 
 const KINETIC_WORDS = [
@@ -12,7 +12,15 @@ const KINETIC_WORDS = [
 ];
 
 export default function Preloader() {
-  const [complete, setComplete] = useState(true);
+  const [finished, setFinished] = useState(false);
+  const hasShown = useSyncExternalStore(
+    () => () => {},
+    () =>
+      sessionStorage.getItem("preloaderShown") === "true" ||
+      document.documentElement.classList.contains("preloader-done"),
+    () => true
+  );
+  const complete = hasShown || finished;
   const containerRef = useRef<HTMLDivElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
@@ -21,25 +29,6 @@ export default function Preloader() {
   const bottomBarRef = useRef<HTMLDivElement>(null);
   const ambientGlowRef = useRef<HTMLDivElement>(null);
 
-  // Synchronous session check on mount
-  useEffect(() => {
-    const hasShown =
-      typeof window !== "undefined" &&
-      (sessionStorage.getItem("preloaderShown") === "true" ||
-        document.documentElement.classList.contains("preloader-done"));
-
-    if (hasShown) {
-      if (typeof window !== "undefined") {
-        (window as any).__PRELOADER_ACTIVE__ = false;
-      }
-      return;
-    }
-
-    if (typeof window !== "undefined") {
-      (window as any).__PRELOADER_ACTIVE__ = true;
-    }
-    setComplete(false);
-  }, []);
 
   // GSAP Animation Timeline
   useEffect(() => {
@@ -59,7 +48,7 @@ export default function Preloader() {
       const counterObj = { value: 0 };
       const masterTl = gsap.timeline({
         onComplete: () => {
-          setComplete(true);
+          setFinished(true);
           if (typeof window !== "undefined") {
             window.dispatchEvent(new CustomEvent("preloader-complete"));
           }
@@ -150,7 +139,7 @@ export default function Preloader() {
         // Exit Curtain Wipe (Synchronized with Header & Hero)
         .add(() => {
           if (typeof window !== "undefined") {
-            (window as any).__PRELOADER_ACTIVE__ = false;
+            window.__PRELOADER_ACTIVE__ = false;
             sessionStorage.setItem("preloaderShown", "true");
             // Trigger Hero & Header GSAP timelines exactly as curtain starts lifting
             window.dispatchEvent(new CustomEvent("preloader-exit"));

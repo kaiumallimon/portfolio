@@ -13,12 +13,14 @@ export const browserSupabase = {
     },
     async signOut() {
       await fetch("/api/auth/logout", { method: "POST" });
-      window.location.href = "/admin/login";
+      window.location.replace("/admin/login");
     },
   },
   channel(_name?: string) {
+    void _name;
     return {
       on(_type?: string, _filter?: unknown, _callback?: unknown) {
+        void _type; void _filter; void _callback;
         return this;
       },
       subscribe(_callback?: (status: string) => void) {
@@ -28,7 +30,7 @@ export const browserSupabase = {
       unsubscribe() {},
     };
   },
-  removeChannel(_channel?: unknown) {},
+  removeChannel(_channel?: unknown) { void _channel; },
 };
 
 export function createBrowserClient() {

@@ -6,6 +6,7 @@ declare module "ogl";
 
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void;
+    gtag: (...args: unknown[]) => void;
+    __PRELOADER_ACTIVE__?: boolean;
   }
 }

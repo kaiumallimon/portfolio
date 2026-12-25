@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { MdSportsSoccer, MdVideogameAsset, MdMovie } from "react-icons/md";
 import type { Hobby } from "@/types/content";
-import { springs, use3DTilt } from "@/lib/motion";
+import { use3DTilt } from "@/lib/motion";
 import { ScrollRevealSection, GSAPSectionHeader } from "@/components/shared/scroll-reveal";
 
 const ICON_MAP: Record<string, typeof MdSportsSoccer> = {
@@ -19,7 +19,6 @@ function HobbyCardItem({ hobby }: { hobby: Hobby }) {
   return (
     <div
       data-gsap-card
-      ref={tilt.ref}
       onMouseMove={tilt.handleMouseMove}
       onMouseLeave={tilt.handleMouseLeave}
       className="perspective-1000 h-full"

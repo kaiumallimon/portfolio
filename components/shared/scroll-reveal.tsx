@@ -135,7 +135,7 @@ export function ScrollRevealSection({
     return () => ctx.revert();
   }, [startThreshold]);
 
-  const Tag = Component as any;
+  const Tag = Component as React.ElementType;
 
   return (
     <Tag ref={sectionRef} id={id} className={cn("will-change-transform", className)}>
@@ -215,7 +215,6 @@ export function ScrollReveal({
 export function ScrollRevealStagger({
   children,
   className,
-  delay,
 }: {
   children: React.ReactNode;
   className?: string;

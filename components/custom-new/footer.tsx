@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { useEffect, useState } from 'react';
 import {
   ArrowUpRight,
@@ -8,7 +10,6 @@ import {
   MapPin,
   Star,
   ArrowUp,
-  Zap,
   Code2,
   Cpu,
   Layers,
@@ -23,7 +24,7 @@ import {
   SiPython,
   SiPostgresql,
 } from 'react-icons/si';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
 import { motion } from 'framer-motion';
 import {
@@ -103,7 +104,7 @@ function StatPill({ label, value, loading }: { label: string; value: string; loa
 }
 
 function BackToTopButton() {
-  const { ref, x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.2);
+  const { x, y, handleMouseMove, handleMouseLeave } = useMagnetic(0.2);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -111,7 +112,6 @@ function BackToTopButton() {
 
   return (
     <div
-      ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="inline-block"
@@ -135,7 +135,8 @@ function BackToTopButton() {
 
 export default function FlutterFooter() {
   const currentYear = new Date().getFullYear();
-  const pathname = usePathname();
+  const pathname = usePathname()
+  const router = useRouter();
   const [stats, setStats] = useState<FooterStats | null>(null);
   const [statsLoading, setStatsLoading] = useState(true);
   const [site, setSite] = useState<PublicSettings | null>(null);
@@ -190,7 +191,7 @@ export default function FlutterFooter() {
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith('#') && pathname !== '/') {
       e.preventDefault();
-      window.location.href = '/' + href;
+      router.push('/' + href);
     }
   };
 
@@ -199,7 +200,6 @@ export default function FlutterFooter() {
       <div className="max-w-6xl mx-auto">
         <div
           data-gsap-card
-          ref={cardTilt.ref}
           onMouseMove={cardTilt.handleMouseMove}
           onMouseLeave={cardTilt.handleMouseLeave}
           className="perspective-1000"
@@ -218,12 +218,12 @@ export default function FlutterFooter() {
                 {/* Brand & Engineering Philosophy Column (4 cols) */}
                 <ScrollRevealStaggerItem className="lg:col-span-4 space-y-6">
                   <div>
-                    <a
+                    <Link
                       href="/"
                       className="text-2xl font-bold text-white hover:text-indigo-400 transition-colors cursor-target tracking-tight inline-block"
                     >
                       {displayName}
-                    </a>
+                    </Link>
                     <p className="text-xs md:text-sm text-slate-400 leading-relaxed mt-3">
                       {footerDescription}
                     </p>
