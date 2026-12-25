@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, SITE_DESCRIPTION, OG_IMAGE } from "@/lib/site";
 import { ISiteSettings } from "@/lib/models";
 
 interface JsonLdProps {
@@ -7,10 +7,8 @@ interface JsonLdProps {
 
 export function JsonLd({ settings }: JsonLdProps) {
   const name = settings?.name || "Kaium Al Limon";
-  const title = settings?.title || "Full-Stack & Design Engineer";
-  const description =
-    settings?.headline ||
-    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science graduate of UIU.";
+  const title = "Product Engineer";
+  const description = SITE_DESCRIPTION;
 
   const personId = `${SITE_URL}/#person`;
   const websiteId = `${SITE_URL}/#website`;
@@ -26,7 +24,7 @@ export function JsonLd({ settings }: JsonLdProps) {
         jobTitle: title,
         description,
         url: SITE_URL,
-        image: `${SITE_URL}/og-image.png`,
+        image: OG_IMAGE.url,
         email: settings?.email ? `mailto:${settings.email}` : "mailto:kaiumallimon@gmail.com",
         address: {
           "@type": "PostalAddress",
@@ -41,19 +39,20 @@ export function JsonLd({ settings }: JsonLdProps) {
         sameAs: [
           settings?.githubUrl || "https://github.com/kaiumallimon",
           settings?.linkedinUrl || "https://linkedin.com/in/kaiumallimon",
-          settings?.twitterUrl || "https://x.com/kaiumallimon",
-        ].filter(Boolean),
+          ].filter(Boolean),
         knowsAbout: [
-          "Full-Stack Engineering",
-          "Next.js",
+          "Product Engineering",
           "Flutter",
-          "FastAPI",
-          "TypeScript",
+          "Dart",
+          "Next.js",
           "React",
+          "TypeScript",
+          "Tailwind CSS",
+          "Node.js",
           "MongoDB",
           "PostgreSQL",
-          "Docker",
-          "Distributed Systems",
+          "Firebase",
+          "Supabase",
           "UI/UX Design",
         ],
       },
