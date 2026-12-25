@@ -28,7 +28,7 @@ export interface IAchievementItem {
   images?: string[];
 }
 
-// Fallback site settings populated with authentic live data from kaiumallimon.tech
+// Fallback site settings populated with authentic live data
 export const fallbackSiteSettings: ISiteSettings = {
   name: "Kaium Al Limon",
   title: "Full-Stack Software Engineer",
@@ -149,8 +149,8 @@ export const fallbackProjects: Partial<IProject>[] = [
       "Fully managable modern portfolio website made by Next.js.",
     tags: ["Next.js", "MongoDB", "TypeScript", "Framer Motion", "Tailwind CSS"],
     technologies: ["Next.js", "MongoDB", "TypeScript", "Framer Motion", "Tailwind CSS"],
-    demoUrl: "https://www.kaiumallimon.tech",
-    live_url: "https://www.kaiumallimon.tech",
+    demoUrl: "https://kaiumallimon.vercel.app",
+    live_url: "https://kaiumallimon.vercel.app",
     githubUrl: "https://github.com/kaiumallimon/portfolio",
     github_url: "https://github.com/kaiumallimon/portfolio",
     stars: 0,
