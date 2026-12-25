@@ -1,120 +1,77 @@
 "use client";
 
 import React from "react";
+import { BlurHeading } from "./blur-heading";
 import { motion, useReducedMotion } from "framer-motion";
 import { EducationItem, EDUCATION_DATA } from "@/data/education";
-import { RiLink } from "@remixicon/react";
-import { toast } from "sonner";
 import { EASE_OUT, DURATION_NORMAL } from "@/lib/motion";
 
 interface MonochromeEducationProps {
   education?: EducationItem[];
 }
 
-export function MonochromeEducation({
-  education = EDUCATION_DATA,
-}: MonochromeEducationProps = {}) {
+export function MonochromeEducation({ education = EDUCATION_DATA }: MonochromeEducationProps = {}) {
   const items = education && education.length > 0 ? education : EDUCATION_DATA;
+  const [featured, ...rest] = items;
   const shouldReduceMotion = useReducedMotion();
-
-  const copyLink = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard.writeText(`${window.location.origin}#education`);
-      toast.success("Section link copied");
-    }
+  const spotlight = (e: React.MouseEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
   };
-
+  const fade = (delay: number) => ({
+    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-40px" },
+    transition: { duration: DURATION_NORMAL, delay: shouldReduceMotion ? 0 : delay, ease: EASE_OUT },
+  });
   return (
-    <section
-      id="education"
-      className="w-full bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800"
-    >
-      {/* Header bar */}
-      <div className="px-4 sm:px-6 py-4 flex items-center justify-between border-b border-zinc-200 dark:border-zinc-800">
-        <div className="flex items-center gap-2">
-          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 font-sans">
-            Education
-          </h2>
-          <button
-            onClick={copyLink}
-            className="p-1 text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
-            title="Copy link to Education"
-          >
-            <RiLink className="w-3.5 h-3.5" />
-          </button>
+    <section id="education" className="py-24 text-zinc-100 sm:py-32">
+      <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/50">
+        <span className="size-1.5 rounded-full bg-[#f97316]" aria-hidden="true" />
+        Education
+      </p>
+      <BlurHeading main="Built on strong" accent="foundations." className="font-bricolage mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] tracking-[-0.04em] sm:text-5xl lg:text-6xl" />
+
+      <div className="mt-14 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
+        {featured && (
+          <motion.article {...fade(0)} className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.04] p-7 backdrop-blur-xl sm:p-10">
+            <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-[#f97316]/15 blur-[80px]" aria-hidden="true" />
+            <p className="relative font-mono text-sm tabular-nums text-[#f97316]">{featured.period}</p>
+            <h3 className="font-bricolage relative mt-4 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+              {featured.degree}
+            </h3>
+            <p className="relative mt-3 text-lg text-white/60">{featured.institution}</p>
+            <p className="relative mt-6 max-w-xl leading-8 text-white/65">
+              Four years of computer science, and the place where building software stopped being coursework and became the work itself. I led software and innovation at the UIU App Forum while studying here.
+            </p>
+            <div className="relative mt-8 flex flex-wrap gap-2">
+              {["Computer Science", "Software Engineering", "UIU App Forum", "Dhaka"].map((chip) => (
+                <span key={chip} className="rounded-full border border-white/12 bg-white/[0.06] px-4 py-1.5 text-sm font-medium text-white/80">{chip}</span>
+              ))}
+            </div>
+            <p className="font-serif-display relative mt-10 text-3xl font-normal italic leading-tight text-white/90">
+              Where the foundation was laid.
+            </p>
+          </motion.article>
+        )}
+
+        <div className="grid gap-4">
+          {rest.map((item, idx) => (
+            <motion.article key={item.id} {...fade(0.08 + idx * 0.07)} onMouseMove={spotlight}
+              className="group relative flex flex-col justify-center overflow-hidden rounded-[1.75rem] border border-white/10 bg-white/[0.03] p-7 transition hover:-translate-y-1 hover:border-[#f97316]/50 sm:p-8">
+              <div className="pointer-events-none absolute inset-0 opacity-0 transition duration-300 group-hover:opacity-100" aria-hidden="true"
+                style={{ background: "radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(249,115,22,0.16), transparent 65%)" }} />
+              <span className="font-bricolage pointer-events-none absolute -bottom-6 right-3 select-none text-[7rem] font-bold leading-none text-white/[0.045]" aria-hidden="true">
+                {item.period.slice(-4)}
+              </span>
+              <p className="relative font-mono text-sm tabular-nums text-[#f97316]">{item.period}</p>
+              <h3 className="font-bricolage relative mt-3 text-2xl font-semibold tracking-tight text-white">{item.degree}</h3>
+              <p className="relative mt-2 text-white/55">{item.institution}</p>
+            </motion.article>
+          ))}
         </div>
       </div>
-
-      {/* Minimalist Vertical Timeline matching Experience section */}
-      <div className="p-4 sm:p-6">
-        <ol
-          aria-label="Education history"
-          className="relative pt-1 pl-1"
-        >
-          {items.map((item, idx) => {
-            const isLast = idx === items.length - 1;
-
-            return (
-              <motion.li
-                key={item.id}
-                initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{
-                  duration: DURATION_NORMAL,
-                  delay: shouldReduceMotion ? 0 : idx * 0.08,
-                  ease: EASE_OUT,
-                }}
-                className="relative pl-6 sm:pl-8 pb-5 last:pb-1 group list-none"
-              >
-                {/* Vertical Timeline Track Line */}
-                {!isLast && (
-                  <div
-                    className="absolute left-[7px] sm:left-[11px] top-3.5 bottom-0 w-px bg-zinc-200 dark:bg-zinc-800"
-                    aria-hidden="true"
-                  />
-                )}
-
-                {/* Timeline Node Dot */}
-                <div
-                  className="absolute left-[2px] sm:left-[6px] top-1 size-3.5 rounded-full border border-zinc-400 dark:border-zinc-500 bg-white dark:bg-zinc-950 flex items-center justify-center group-hover:border-zinc-900 dark:group-hover:border-zinc-100 transition-colors"
-                  aria-hidden="true"
-                >
-                  <div className="size-1.5 rounded-full bg-zinc-900 dark:bg-zinc-100" />
-                </div>
-
-                {/* Entry Content */}
-                <div>
-                  {/* Row: Degree, Institution, and Dates */}
-                  <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <h3 className="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-100 font-sans tracking-tight">
-                        {item.degree}
-                      </h3>
-                      <span
-                        className="text-zinc-400 dark:text-zinc-500 text-xs select-none"
-                        aria-hidden="true"
-                      >
-                        @
-                      </span>
-                      <span className="text-xs font-mono font-medium text-zinc-700 dark:text-zinc-300">
-                        {item.institution}
-                      </span>
-                    </div>
-
-                    {/* Dates: Right-aligned on desktop, stacked on mobile */}
-                    <span className="text-xs font-mono text-zinc-400 dark:text-zinc-500 tabular-nums shrink-0">
-                      {item.period}
-                    </span>
-                  </div>
-                </div>
-              </motion.li>
-            );
-          })}
-        </ol>
-      </div>
-
-      <div className="stripe-divider h-8 border-t border-zinc-200 dark:border-zinc-800 w-full" />
     </section>
   );
 }

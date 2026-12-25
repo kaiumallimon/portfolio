@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SectionHeading } from "./section-heading";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { EASE_OUT, DURATION_NORMAL } from "@/lib/motion";
@@ -41,38 +42,31 @@ export function MonochromeServices() {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section id="services" className="w-full bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+    <section id="services">
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: DURATION_NORMAL, ease: EASE_OUT }}
-        className="px-4 sm:px-6 py-12 sm:py-16 space-y-8"
+        className=""
       >
-        <div className="space-y-2">
-          <h2 className="text-xs font-mono font-medium tracking-wider text-zinc-500 uppercase">
-            Services
-          </h2>
-          <p className="text-xl sm:text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-            Freelance services for web projects.
-          </p>
-        </div>
+        <SectionHeading eyebrow="What I Do" title="Services that bring products to life." description="Freelance services for web and mobile projects, from first build to careful refinement." />
 
-        <ul className="grid gap-px bg-zinc-200 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-800 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map((service) => (
-            <li key={service.title} className="bg-white dark:bg-zinc-950 p-5 space-y-1.5">
-              <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+            <li key={service.title} className="min-h-56 space-y-4 rounded-[1.75rem] border border-white/10 bg-[#0a2233] p-7 text-white shadow-[0_24px_60px_rgba(2,132,199,0.12)] transition hover:-translate-y-1 hover:border-sky-400/50">
+              <h3 className="font-display text-2xl font-medium text-white">
                 {service.title}
               </h3>
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p className="text-sm leading-6 text-zinc-300">
                 {service.description}
               </p>
             </li>
           ))}
-          <li className="bg-zinc-50 dark:bg-zinc-900 p-5 flex items-center">
+          <li className="flex min-h-56 items-center justify-center rounded-[1.75rem] bg-lime-300 p-7 text-zinc-950 shadow-[0_24px_60px_rgba(132,204,22,0.22)]">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-zinc-950 dark:text-zinc-50 hover:underline underline-offset-4 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/30 dark:focus-visible:ring-zinc-50/30 rounded-xs"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-sky-600 focus-visible:outline-2 focus-visible:outline-zinc-950"
             >
               <span>Start a project</span>
               <ArrowRight className="size-3.5" aria-hidden="true" />

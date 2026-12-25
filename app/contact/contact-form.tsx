@@ -30,10 +30,9 @@ function validate(values: FormState): FieldErrors {
 }
 
 const inputClass =
-  "w-full rounded-md border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3.5 py-2.5 text-sm text-zinc-950 dark:text-zinc-50 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 outline-none transition-colors focus:border-zinc-950 dark:focus:border-zinc-50 focus-visible:ring-2 focus-visible:ring-zinc-950/20 dark:focus-visible:ring-zinc-50/20 disabled:opacity-60";
-const labelClass =
-  "block font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1.5";
-const errorClass = "mt-1.5 text-xs text-red-600 dark:text-red-400";
+  "w-full rounded-2xl border-2 border-white/10 bg-black/30 px-4 py-3.5 text-sm text-white placeholder:text-white/35 outline-none transition focus:outline-none focus-visible:outline-none focus:border-[#f97316]/40 disabled:opacity-60";
+const labelClass = "mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-white/55";
+const errorClass = "mt-1.5 text-xs text-red-400";
 
 export function ContactForm({ email }: { email: string }) {
   const shouldReduceMotion = useReducedMotion();
@@ -114,25 +113,35 @@ export function ContactForm({ email }: { email: string }) {
       {status === "success" ? (
         <div
           role="status"
-          className="rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-5 py-8 text-center space-y-3"
+          className="rounded-3xl border border-[#f97316]/35 bg-[#f97316]/10 px-5 py-10 text-center space-y-3"
         >
-          <CheckCircle2 className="mx-auto size-8 text-zinc-950 dark:text-zinc-50" aria-hidden="true" />
-          <p className="text-base font-semibold text-zinc-950 dark:text-zinc-50">
+          <CheckCircle2 className="mx-auto size-8 text-white" aria-hidden="true" />
+          <p className="text-base font-semibold text-white">
             Message sent.
           </p>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="text-sm text-white/60">
             Thanks for reaching out. I will reply to your email address.
           </p>
           <button
             type="button"
             onClick={() => setStatus("idle")}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-md border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/30 dark:focus-visible:ring-zinc-50/30"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 text-sm font-medium text-white hover:border-[#f97316]/70 transition-colors cursor-pointer focus-visible:outline-none"
           >
             Send another message
           </button>
         </div>
       ) : (
-        <form onSubmit={onSubmit} noValidate className="space-y-5">
+        <form onSubmit={onSubmit} noValidate className="space-y-5 sm:space-y-6">
+          <div>
+            <p className={labelClass}>I am reaching out about</p>
+            <div className="flex flex-wrap gap-2">
+              {["A software role", "A product to build", "Collaboration", "Something else"].map((intent) => (
+                <button key={intent} type="button" onClick={() => setValues((v) => ({ ...v, subject: intent }))} aria-pressed={values.subject === intent} className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition ${values.subject === intent ? "border-[#f97316] bg-[#f97316] font-semibold text-zinc-950" : "border-white/15 bg-white/[0.04] text-white/70 hover:border-[#f97316]/60 hover:text-white"}`}>
+                  {intent}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="contact-name" className={labelClass}>
@@ -225,6 +234,7 @@ export function ContactForm({ email }: { email: string }) {
               className={`${inputClass} resize-y`}
               placeholder="Tell me about your project, role, or question."
             />
+            <p className="mt-1.5 text-right font-mono text-[11px] tabular-nums text-white/35">{values.message.length} / 5000</p>
             {errors.message && (
               <p id="contact-message-error" className={errorClass}>
                 {errors.message}
@@ -249,7 +259,7 @@ export function ContactForm({ email }: { email: string }) {
           {status === "error" && serverError && (
             <div
               role="alert"
-              className="rounded-md border border-red-300 dark:border-red-900 bg-red-50 dark:bg-red-950/40 px-4 py-3 text-sm text-red-700 dark:text-red-300 space-y-2"
+              className="rounded-2xl border border-red-400/40 bg-red-500/10 px-4 py-3 text-sm text-red-300 space-y-2"
             >
               <p>{serverError}</p>
               <p>
@@ -261,11 +271,11 @@ export function ContactForm({ email }: { email: string }) {
             </div>
           )}
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col items-stretch gap-3 min-[420px]:flex-row min-[420px]:flex-wrap min-[420px]:items-center">
             <button
               type="submit"
               disabled={status === "sending"}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-zinc-950 text-white dark:bg-zinc-50 dark:text-zinc-950 font-mono text-xs font-semibold hover:opacity-90 active:scale-95 transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/40 dark:focus-visible:ring-zinc-50/40"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#f97316] text-zinc-950 text-sm font-semibold shadow-[0_14px_40px_rgba(249,115,22,0.3)] hover:bg-[#fb923c] active:scale-95 transition-all shadow-sm disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-none"
             >
               {status === "sending" ? (
                 <>
@@ -281,7 +291,7 @@ export function ContactForm({ email }: { email: string }) {
             </button>
             <a
               href={mailto}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md border border-zinc-300 dark:border-zinc-700 font-mono text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/30 dark:focus-visible:ring-zinc-50/30"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/15 bg-white/[0.04] text-sm font-medium text-white/80 hover:border-[#f97316]/60 hover:text-white transition-colors cursor-pointer focus-visible:outline-none"
             >
               <Mail className="size-3.5" aria-hidden="true" />
               <span>Email directly</span>

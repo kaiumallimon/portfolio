@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { BlurHeading } from "./blur-heading";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { EASE_OUT, DURATION_NORMAL } from "@/lib/motion";
 import { GitHubStats } from "@/lib/github";
 import { Flame } from "lucide-react";
-import { RiGithubLine, RiGamepadLine } from "@remixicon/react";
+import { RiGithubLine, } from "@remixicon/react";
 import { ActivityCalendar } from "react-activity-calendar";
-import "react-activity-calendar/tooltips.css";
 import {
   AVAILABLE_YEARS,
   CURRENT_YEAR,
@@ -15,9 +15,36 @@ import {
   YearContributionInfo,
 } from "@/lib/github-data";
 import { Select, SelectItem } from "@/components/base/select/select";
-import { ContributionSnake } from "./contribution-snake";
-import { cn } from "@/lib/utils";
+import { ContributionRain } from "./contribution-rain";
 import { THEME_CHANGE_EVENT } from "@/components/application/theme/theme-toggle";
+
+
+function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const reduce = useReducedMotion();
+  const [display, setDisplay] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    if (reduce) return;
+    let frame = 0;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min((now - start) / 1400, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setDisplay(Math.round(value * eased));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [inView, reduce, value]);
+  return (
+    <span ref={ref}>
+      {(reduce ? value : display).toLocaleString()}
+      {suffix}
+    </span>
+  );
+}
 
 export function MonochromeGitHubTelemetry({
   username = "kaiumallimon",
@@ -28,9 +55,8 @@ export function MonochromeGitHubTelemetry({
   // Running year first (Jan 01 to today), then previous years
   const [selectedYear, setSelectedYear] = useState<number>(CURRENT_YEAR);
   const [targetYear, setTargetYear] = useState<number>(CURRENT_YEAR);
-  const [isSnakeLoading, setIsSnakeLoading] = useState<boolean>(false);
-  const [isArcadeMode, setIsArcadeMode] = useState<boolean>(false);
-  const [isDark, setIsDark] = useState<boolean>(true);
+  const [isRainLoading, setIsRainLoading] = useState<boolean>(false);
+    const [isDark, setIsDark] = useState<boolean>(true);
 
   // Map of contribution data by year (starts with pre-cached real data)
   const [yearsData, setYearsData] = useState<Record<number, YearContributionInfo>>(() => {
@@ -90,11 +116,11 @@ export function MonochromeGitHubTelemetry({
   // Year selection change handler
   const handleYearChange = useCallback(
     (newYear: number) => {
-      if (newYear === selectedYear && !isSnakeLoading && !isArcadeMode) return;
+      if (!AVAILABLE_YEARS.some((item) => item.year === newYear)) return;
+      if (newYear === selectedYear && !isRainLoading) return;
       setTargetYear(newYear);
-      setIsSnakeLoading(true);
-      setIsArcadeMode(false);
-
+      setIsRainLoading(true);
+      
       // Fetch live data for selected year filter in the background
       fetch(`/api/github/contributions?year=${newYear}&username=${username}`)
         .then((res) => (res.ok ? res.json() : null))
@@ -108,27 +134,17 @@ export function MonochromeGitHubTelemetry({
         })
         .catch(() => {});
     },
-    [selectedYear, isSnakeLoading, isArcadeMode, username]
+    [selectedYear, isRainLoading, username]
   );
 
-  // Snake loading completion
-  const handleSnakeComplete = useCallback(() => {
+  // Rain loading completion
+  const handleRainComplete = useCallback(() => {
     setSelectedYear(targetYear);
-    setIsSnakeLoading(false);
-    setIsArcadeMode(false);
-  }, [targetYear]);
+    setIsRainLoading(false);
+      }, [targetYear]);
 
-  // Toggle arcade mode on demand
-  const toggleArcade = useCallback(() => {
-    setIsArcadeMode((prev) => !prev);
-    if (isSnakeLoading) {
-      setSelectedYear(targetYear);
-      setIsSnakeLoading(false);
-    }
-  }, [isSnakeLoading, targetYear]);
-
-  const activeData = isSnakeLoading ? targetData : currentData;
-  const activeYear = isSnakeLoading ? targetYear : selectedYear;
+  const activeData = isRainLoading ? targetData : currentData;
+  const activeYear = isRainLoading ? targetYear : selectedYear;
 
   // Calculate streak dynamically from the active year's data
   const streakData = useMemo(() => {
@@ -147,57 +163,87 @@ export function MonochromeGitHubTelemetry({
       }
     }
 
-    return { longestStreak };
-  }, [activeData.data]);
+    const active = days.filter((d) => d.count > 0);
+    const best = active.reduce(
+      (top, d) => (d.count > top.count ? d : top),
+      { date: "", count: 0 }
+    );
+    const weekdayTotals = new Array(7).fill(0);
+    const monthTotals = new Array(12).fill(0);
+    for (const d of active) {
+      const date = new Date(`${d.date}T00:00:00`);
+      weekdayTotals[date.getDay()] += d.count;
+      monthTotals[date.getMonth()] += d.count;
+    }
+    const busiestWeekday = weekdayTotals.indexOf(Math.max(...weekdayTotals));
+    const busiestMonth = monthTotals.indexOf(Math.max(...monthTotals));
+    return {
+      longestStreak,
+      activeDays: active.length,
+      bestDay: best,
+      busiestWeekday,
+      busiestMonth,
+      avgPerActiveDay: active.length
+        ? Math.round((activeData.total / active.length) * 10) / 10
+        : 0,
+    };
+  }, [activeData.data, activeData.total]);
+
+  const [peakHour, setPeakHour] = useState<number | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/github/activity?username=${username}&year=${activeYear}`)
+      .then((r) => r.json())
+      .then((j) => {
+        if (!cancelled) setPeakHour(typeof j.peakHour === "number" ? j.peakHour : null);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [username, activeYear]);
 
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section className="w-full bg-white dark:bg-zinc-950 border-b border-zinc-200 dark:border-zinc-800">
+    <section id="github">
+      <p className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/50">
+        <span className="size-1.5 rounded-full bg-[#f97316]" aria-hidden="true" />
+        GitHub
+      </p>
+      <BlurHeading main="Consistency, made" accent="visible." className="font-bricolage mt-5 max-w-3xl text-balance text-[clamp(1.9rem,8vw,2.25rem)] font-semibold leading-[1.05] tracking-[-0.04em] text-zinc-100 sm:text-5xl" />
+      <p className="mt-4 max-w-2xl text-base leading-7 text-white/60">
+        A living record of building, shipping, and showing up for the work.
+      </p>
       {/* Calendar Area */}
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-40px" }}
         transition={{ duration: DURATION_NORMAL, ease: EASE_OUT }}
-        className="p-4 sm:p-6 overflow-hidden"
+        className="mt-10 border-y border-white/10 py-6 sm:mt-12 sm:py-8"
       >
         {/* Calendar Summary & Year Select Line */}
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-500">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 font-mono text-sm text-white/55">
           <div className="flex flex-wrap items-center gap-2">
             <div>
-              <span className="font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+              <span className="text-base font-semibold text-white tabular-nums">
                 {activeData.total.toLocaleString()} contributions
               </span>{" "}
               in {activeYear}
             </div>
-            <span className="text-[11px] text-zinc-400 dark:text-zinc-500 hidden sm:inline">
+            <span className="hidden text-xs text-white/40 sm:inline">
               ({activeData.dateRange})
             </span>
           </div>
 
           <div className="flex items-center gap-2">
-            {/* Play Snake Arcade Toggle */}
-            <button
-              type="button"
-              onClick={toggleArcade}
-              title="Play Interactive Snake on contribution graph"
-              className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-md border transition-colors cursor-pointer",
-                isArcadeMode
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 border-zinc-900 dark:border-zinc-100 shadow-xs"
-                  : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 hover:bg-zinc-100 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white"
-              )}
-            >
-              <RiGamepadLine className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Play Snake</span>
-            </button>
 
             {/* BoardUI Select */}
             <Select
               aria-label="Select Contribution Year"
               selectedKey={String(activeYear)}
-              onSelectionChange={(key) => handleYearChange(Number(key))}
+              onSelectionChange={(key) => { if (key !== null) handleYearChange(Number(key)); }}
               size="sm"
               triggerClassName="min-w-[80px]"
             >
@@ -214,70 +260,109 @@ export function MonochromeGitHubTelemetry({
           </div>
         </div>
 
-        {/* Matrix Area: Snake loader OR Arcade OR Sharp Activity Calendar */}
-        <div className="min-h-[140px] flex items-center justify-center">
-          {isSnakeLoading ? (
-            <ContributionSnake
-              targetYear={targetYear}
+        {/* Matrix Area: Rain loader OR Activity Calendar */}
+        <div className="flex items-center justify-center">
+          {isRainLoading ? (
+            <ContributionRain
+              data={targetData.data}
               durationMs={1600}
-              onComplete={handleSnakeComplete}
+              onComplete={handleRainComplete}
             />
-          ) : isArcadeMode ? (
-            <ContributionSnake
-              targetYear={selectedYear}
-              standalone
-              onComplete={() => setIsArcadeMode(false)}
-            />
+          
           ) : (
             <div
               data-lenis-prevent
-              className="w-full overflow-x-auto py-2 flex justify-center text-zinc-400 dark:text-zinc-500 font-mono [&_rect]:rx-0 [&_rect]:ry-0 [&_.react-activity-calendar__count]:hidden [&_footer>div:first-child:not(:last-child)]:hidden"
+              className="flex w-full justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-1 font-mono text-white/45 lg:justify-center [&_svg]:h-[142px] [&_svg]:w-auto [&_svg]:max-w-none [&_.react-activity-calendar__footer]:hidden [&_footer]:hidden [&_.react-activity-calendar__count]:hidden [&_footer>div:first-child:not(:last-child)]:hidden"
             >
               <ActivityCalendar
                 data={currentData.data}
-                blockSize={11.5}
+                blockSize={13}
                 blockMargin={3}
-                fontSize={11}
-                blockRadius={0}
+                fontSize={12}
+                blockRadius={4}
                 showTotalCount={false}
+                showColorLegend={false}
                 showWeekdayLabels={["mon", "wed", "fri"]}
                 colorScheme={isDark ? "dark" : "light"}
-                tooltips={{
-                  activity: {
-                    text: (activity) =>
-                      `${activity.count} contributions on ${activity.date}`,
-                  },
-                }}
                 theme={{
-                  light: [
-                    "#f4f4f5",
-                    "#d4d4d8",
-                    "#a1a1aa",
-                    "#71717a",
-                    "#18181b",
-                  ],
-                  dark: [
-                    "#18181b",
-                    "#27272a",
-                    "#3f3f46",
-                    "#71717a",
-                    "#fafafa",
-                  ],
+                  light: ["#f5f5f4", "#fed7aa", "#fdba74", "#fb923c", "#ea580c"],
+                  dark: ["#1c1917", "#431407", "#9a3412", "#f97316", "#fdba74"],
                 }}
               />
             </div>
           )}
         </div>
+        {!isRainLoading ? (
+          <div className="mt-2 flex items-center justify-end gap-1.5 font-mono text-xs text-white/45">
+            <span className="mr-1">Less</span>
+            {["#1c1917", "#431407", "#9a3412", "#f97316", "#fdba74"].map((c) => (
+              <span key={c} className="size-[13px] rounded-[3px]" style={{ backgroundColor: c }} />
+            ))}
+            <span className="ml-1">More</span>
+          </div>
+        ) : null}
+
+        <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-white/10 pt-6 sm:mt-8 sm:gap-x-6 sm:gap-y-8 sm:pt-8 sm:grid-cols-3 lg:grid-cols-6">
+          {[
+            {
+              label: "Active days",
+              value: <CountUp value={streakData.activeDays} />,
+              note: `in ${activeYear}`,
+            },
+            {
+              label: "Best day",
+              value: <CountUp value={streakData.bestDay.count} />,
+              note: streakData.bestDay.date
+                ? new Date(`${streakData.bestDay.date}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" })
+                : "",
+            },
+            {
+              label: "Longest streak",
+              value: <CountUp value={streakData.longestStreak} suffix=" days" />,
+              note: "without a break",
+            },
+            {
+              label: "Most active day",
+              value: ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][streakData.busiestWeekday],
+              note: "by contributions",
+            },
+            {
+              label: "Busiest month",
+              value: ["January","February","March","April","May","June","July","August","September","October","November","December"][streakData.busiestMonth],
+              note: `${streakData.avgPerActiveDay} per active day`,
+            },
+            {
+              label: "Peak hour",
+              value:
+                peakHour === null
+                  ? "—"
+                  : new Date(2000, 0, 1, peakHour).toLocaleTimeString("en-US", {
+                      hour: "numeric",
+                    }),
+              note: "most commits (UTC+6)",
+            },
+          ].map((stat) => (
+            <div key={stat.label}>
+              <dt className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#f97316]">
+                {stat.label}
+              </dt>
+              <dd className="font-bricolage mt-2 text-2xl sm:text-3xl font-semibold tracking-tight text-white tabular-nums">
+                {stat.value}
+              </dd>
+              <dd className="mt-1 text-sm text-white/45">{stat.note}</dd>
+            </div>
+          ))}
+        </dl>
 
         {/* Telemetry metrics bar */}
-        <div className="mt-4 pt-3 border-t border-zinc-100 dark:border-zinc-900 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-zinc-500">
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 font-mono text-sm text-white/55">
           <div className="flex items-center gap-2">
             <span
               className="flex items-center gap-1.5"
               title={`Longest streak in ${activeYear}`}
             >
-              <Flame className="w-3.5 h-3.5 text-orange-500/80" />
-              <span className="text-zinc-900 dark:text-zinc-100 font-medium tabular-nums">
+              <Flame className="size-4 text-[#f97316]" />
+              <span className="font-semibold text-white tabular-nums">
                 {streakData.longestStreak}
               </span>
               <span>day streak</span>
@@ -288,7 +373,7 @@ export function MonochromeGitHubTelemetry({
             href={`https://github.com/${username}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-zinc-500 hover:text-zinc-950 dark:hover:text-white transition-colors"
+            className="inline-flex items-center gap-1.5 text-white/55 transition-colors hover:text-[#fdba74]"
           >
             <RiGithubLine className="w-3.5 h-3.5" />
             <span>@{username}</span>
@@ -296,7 +381,6 @@ export function MonochromeGitHubTelemetry({
         </div>
       </motion.div>
 
-      <div className="stripe-divider h-8 border-t border-zinc-200 dark:border-zinc-800 w-full" />
     </section>
   );
 }

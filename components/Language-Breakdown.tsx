@@ -13,7 +13,7 @@ import {
   SiKotlin,
   SiSwift,
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiRuby,
 } from 'react-icons/si';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -114,7 +114,7 @@ const LANGUAGE_CONFIG: Record<
   CSS: {
     color: '#563d7c',
     gradient: 'from-[#563d7c] to-[#3d2b58]',
-    icon: SiCss3,
+    icon: SiCss,
     textColor: 'text-indigo-400',
     border: 'hover:border-indigo-500/40',
     bg: 'bg-indigo-500/10',

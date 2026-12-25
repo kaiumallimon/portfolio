@@ -5,8 +5,6 @@ import { useEffect } from "react";
 import { Command } from "cmdk";
 import {
   RiSearchLine,
-  RiMoonLine,
-  RiSunLine,
   RiGithubLine,
   RiLinkedinLine,
   RiMailLine,
@@ -14,7 +12,6 @@ import {
   RiTerminalBoxLine,
 } from "@remixicon/react";
 import { toast } from "sonner";
-import { THEME_CHANGE_EVENT, THEME_STORAGE_KEY } from "@/components/application/theme/theme-toggle";
 
 interface CommandDialogProps {
   open: boolean;
@@ -45,18 +42,6 @@ export function MonochromeCommandDialog({ open, onOpenChange }: CommandDialogPro
     onOpenChange(false);
   };
 
-  const toggleTheme = () => {
-    const isDark = document.documentElement.classList.contains("dark");
-    const next = isDark ? "light" : "dark";
-    if (next === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-    localStorage.setItem(THEME_STORAGE_KEY, next);
-    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT));
-    toast.success(`Theme switched to ${next} mode`);
-  };
 
   const copyEmail = () => {
     navigator.clipboard.writeText("kaiumallimon@gmail.com");
@@ -148,15 +133,7 @@ export function MonochromeCommandDialog({ open, onOpenChange }: CommandDialogPro
               </Command.Item>
             </Command.Group>
 
-            <Command.Group heading="Preferences & Actions" className="text-[10px] uppercase text-zinc-400 px-2 py-1 font-semibold pt-2">
-              <Command.Item
-                onSelect={() => runAction(toggleTheme)}
-                className="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 cursor-pointer"
-              >
-                <RiSunLine className="w-3.5 h-3.5 text-zinc-400 dark:hidden" />
-                <RiMoonLine className="w-3.5 h-3.5 text-zinc-400 hidden dark:inline" />
-                <span>Toggle Light / Dark Theme</span>
-              </Command.Item>
+            <Command.Group heading="Actions" className="text-[10px] uppercase text-zinc-400 px-2 py-1 font-semibold pt-2">
               <Command.Item
                 onSelect={() => runAction(copyEmail)}
                 className="flex items-center gap-2 px-2.5 py-1.5 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-800 dark:text-zinc-200 cursor-pointer"

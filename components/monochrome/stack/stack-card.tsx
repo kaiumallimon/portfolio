@@ -10,14 +10,14 @@ interface StackCardProps {
 
 export function StackCard({ category }: StackCardProps) {
   return (
-    <div className="border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 p-4 sm:p-5 space-y-3 hover:border-zinc-300 dark:hover:border-zinc-700 transition-colors">
-      <div className="border-b border-zinc-100 dark:border-zinc-900 pb-2">
-        <h3 className="text-xs sm:text-sm font-mono font-medium text-zinc-900 dark:text-zinc-100">
+    <div className="h-full space-y-5 rounded-[1.75rem] border border-white/10 bg-[#0b2a3f] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.18)] transition hover:-translate-y-1 hover:border-sky-400/50">
+      <div>
+        <h3 className="font-display text-2xl font-medium text-white">
           {category.title}
         </h3>
       </div>
 
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-2">
         {category.items.map((item) => (
           <div key={item.name}>
             <TechTag item={item} />

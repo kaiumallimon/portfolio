@@ -51,7 +51,7 @@ export function ExperienceItem({ role, isLast, index = 0 }: ExperienceItemProps)
 
       {/* Row: Role Title & Dates */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
-        <h4 className="text-sm sm:text-base font-medium text-zinc-900 dark:text-zinc-100 font-sans tracking-tight">
+        <h4 className="font-display text-xl font-medium text-zinc-950 dark:text-zinc-50">
           {role.role}
         </h4>
 

@@ -2,8 +2,11 @@
 
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
+import { ScrollProgress } from "./scroll-progress";
 import { MonochromeHeader } from "./header";
 import { MonochromeHero } from "./hero";
+import { SectionDivider } from "./section-divider";
+import { Reveal } from "./reveal";
 import type { ISiteSettings, IProject, IExperience } from "@/lib/models";
 import type { IEducationItem, IAchievementItem } from "@/lib/data-service";
 import type { GitHubStats } from "@/lib/github";
@@ -28,14 +31,6 @@ const MonochromeAbout = dynamic(
   }
 );
 
-const MonochromeCommunityStats = dynamic(
-  () => import("./community-stats").then((m) => m.MonochromeCommunityStats),
-  {
-    loading: () => (
-      <div className="w-full h-36 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-900/10" />
-    ),
-  }
-);
 
 const MonochromeSkills = dynamic(
   () => import("./skills").then((m) => m.MonochromeSkills),
@@ -91,15 +86,6 @@ const MonochromeRecognition = dynamic(
   }
 );
 
-const MonochromeServices = dynamic(
-  () => import("./services").then((m) => m.MonochromeServices),
-  {
-    loading: () => (
-      <div className="w-full h-64 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/20 dark:bg-zinc-900/10" />
-    ),
-  }
-);
-
 const MonochromeContact = dynamic(
   () => import("./contact").then((m) => m.MonochromeContact),
   {
@@ -146,11 +132,11 @@ export function MonochromeMainPage({
   const coverRef = useRef<HTMLDivElement>(null);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 transition-colors duration-200">
+    <div className="portfolio-redesign min-h-screen bg-[#050308] text-zinc-100 selection:bg-[#f97316] selection:text-zinc-950 transition-colors duration-200">
       <Toaster position="bottom-right" theme="system" />
 
       {/* Central Editorial Container: max-w-5xl */}
-      <div className="mx-auto max-w-5xl bg-white dark:bg-zinc-950 border-x border-zinc-200 dark:border-zinc-800 min-h-screen">
+      <div className="mx-auto min-h-screen w-full">
         {/* Sticky Header — receives coverRef to drive KAL scroll animation */}
         <MonochromeHeader
           onOpenCommand={() => setCommandOpen(true)}
@@ -160,46 +146,65 @@ export function MonochromeMainPage({
 
         <main id="main-content">
           {/* 1. Hero — coverRef attached to the cover div */}
-          <MonochromeHero settings={settings} coverRef={coverRef} />
+          <Reveal><MonochromeHero settings={settings} coverRef={coverRef} /></Reveal>
+
 
           {/* 2. GitHub Contribution Calendar & Telemetry */}
+          <SectionDivider />
+          <Reveal>
           <MonochromeGitHubTelemetry
             stats={gitHubStats}
             username={settings.githubUsername || "kaiumallimon"}
           />
+          </Reveal>
 
           {/* 3. About */}
-          <MonochromeAbout />
-
-          {/* 4. Community Stats */}
-          <MonochromeCommunityStats githubStars={gitHubStats?.totalStars} />
+          <SectionDivider />
+          <Reveal><MonochromeAbout /></Reveal>
 
           {/* 5. Stack */}
+          <SectionDivider />
+          <Reveal>
           <MonochromeSkills skills={skills} />
+          </Reveal>
 
           {/* 6. Education */}
+          <SectionDivider />
+          <Reveal>
           <MonochromeEducation education={education} />
+          </Reveal>
 
           {/* 7. Co-Curricular & Engineering Leadership */}
+          <SectionDivider />
+          <Reveal>
           <MonochromeExperience experiences={experiences} />
+          </Reveal>
 
           {/* 8. Projects */}
+          <SectionDivider />
           <MonochromeProjects projects={projects} />
 
           {/* 9. Thesis & Defense Project */}
-          <MonochromeThesis />
+          <SectionDivider />
+          <Reveal><MonochromeThesis /></Reveal>
 
           {/* 10. Recognition */}
+          <SectionDivider />
+          <Reveal>
           <MonochromeRecognition achievements={achievements} />
+          </Reveal>
 
-          {/* 11. Services */}
-          <MonochromeServices />
 
           {/* 12. Contact & Message Dispatch */}
+          <SectionDivider />
+          <Reveal>
           <MonochromeContact settings={settings} />
+          </Reveal>
 
           {/* 13. Footer */}
+          <Reveal>
           <MonochromeFooter settings={settings} />
+          </Reveal>
         </main>
       </div>
 
@@ -208,6 +213,7 @@ export function MonochromeMainPage({
         open={commandOpen}
         onOpenChange={setCommandOpen}
       />
+      <ScrollProgress />
     </div>
   );
 }

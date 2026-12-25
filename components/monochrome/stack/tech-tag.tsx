@@ -19,15 +19,15 @@ export function TechTag({ item }: TechTagProps) {
   const tagContent = (
     <span
       tabIndex={item.note ? 0 : undefined}
-      className={`px-2 py-0.5 text-[11px] font-mono border transition-all cursor-default select-none inline-flex items-center gap-1.5 rounded-xs outline-none focus-visible:ring-1 focus-visible:ring-zinc-500 ${
+      className={`inline-flex cursor-default select-none items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm outline-none transition focus-visible:ring-2 focus-visible:ring-[#f97316] ${
         isPrimary
-          ? "border-zinc-400 dark:border-zinc-600 bg-zinc-100/90 dark:bg-zinc-800/80 text-zinc-950 dark:text-zinc-50 font-semibold shadow-xs hover:border-zinc-500 dark:hover:border-zinc-400"
-          : "border-zinc-200 dark:border-zinc-800 bg-zinc-50/80 dark:bg-zinc-900/60 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-300 dark:hover:border-zinc-700"
+          ? "border-[#f97316]/60 bg-[#f97316]/15 font-semibold text-[#fdba74]"
+          : "border-white/10 bg-white/5 text-zinc-300 hover:border-white/25 hover:text-white"
       }`}
     >
       {isPrimary && (
         <span
-          className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0 animate-pulse"
+          className="size-1.5 shrink-0 animate-pulse rounded-full bg-[#f97316]"
           aria-hidden="true"
         />
       )}

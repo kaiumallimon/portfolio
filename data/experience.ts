@@ -15,7 +15,7 @@ export interface OrganizationGroup {
 
 export const EXPERIENCE_DATA: OrganizationGroup = {
   organization: "UIU App Forum",
-  tagline: "Premier Software Engineering & Mobile Innovation Club",
+  tagline: "An initiative of UIU DCCSA, a developer community with machine learning",
   institution: "United International University",
   location: "Dhaka, Bangladesh",
   roles: [

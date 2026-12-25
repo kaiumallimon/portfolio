@@ -423,7 +423,7 @@ export const fallbackAchievements: IAchievementItem[] = [
     date: "8 September 2024",
     project: "MediTouch",
     team: "Team Bcrypt",
-    images: ["/sad-lab.webp", "/sad-lab-2.webp"],
+    images: ["/sad-lab.png", "/sad-lab-2.jpg"],
   },
   {
     id: "se-fall-24",
@@ -433,7 +433,7 @@ export const fallbackAchievements: IAchievementItem[] = [
     date: "27 January 2025",
     project: "MediTouch",
     team: "Team Bcrypt",
-    images: ["/software-lab.webp", "/software-lab-2.webp"],
+    images: ["/software-lab.jpg", "/software-lab-2.jpg"],
   },
   {
     id: "dbms-spring-24",
@@ -443,7 +443,7 @@ export const fallbackAchievements: IAchievementItem[] = [
     date: "3 June 2024",
     project: "Pharmabrew",
     team: "Team Bcrypt",
-    images: ["/dbms-lab.webp", "/dbms-lab-2.webp"],
+    images: ["/dbms-lab.png", "/dbms-lab-2.png"],
   },
   {
     id: "aoop-spring-23",
@@ -453,7 +453,7 @@ export const fallbackAchievements: IAchievementItem[] = [
     date: "3 May 2023",
     project: "Wayout",
     team: "Team Tripod",
-    images: ["/aoop-lab.webp", "/aoop-lab-2.webp"],
+    images: ["/aoop-lab.jpg", "/aoop-lab-2.jpg"],
   },
 ];
 

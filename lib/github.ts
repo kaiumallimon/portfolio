@@ -88,7 +88,8 @@ export function sanitizeAndResolveReadme(
         const cleanSrc = src.replace(/^\.?\//, "");
         src = `${rawBase}/${cleanSrc}`;
       }
-      return `\n\n[![${alt}](${src})](${href})\n\n`;
+      const w = getHtmlAttr(imgAttrs, "width");
+      return `\n\n[![${w ? `${alt}|w=${w}` : alt}](${src})](${href})\n\n`;
     }
   );
 
@@ -108,7 +109,8 @@ export function sanitizeAndResolveReadme(
       src = `${rawBase}/${cleanSrc}`;
     }
 
-    return `\n\n![${alt}](${src})\n\n`;
+    const w = getHtmlAttr(attrs, "width");
+    return `\n\n![${w ? `${alt}|w=${w}` : alt}](${src})\n\n`;
   });
 
   // 3. Transform relative markdown images ![alt](path)
@@ -127,6 +129,18 @@ export function sanitizeAndResolveReadme(
 
   // 5. Convert <br> or <br/> to markdown linebreaks
   result = result.replace(/<br\s*\/?>/gi, "  \n");
+
+  // 5b. Convert inline HTML formatting to markdown, strip the rest
+  result = result
+    .replace(/<\/?(strong|b)>/gi, "**")
+    .replace(/<\/?(em|i)>/gi, "*")
+    .replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, "`$1`")
+    .replace(/<a\s+[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, "[$2]($1)")
+    .replace(/<\/?(sub|sup|kbd|small|span|details|summary|picture|source)[^>]*>/gi, "")
+    .replace(/<!--[^]*?-->/g, "")
+    .replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_m, level, text) => `\n\n${"#".repeat(Number(level))} ${String(text).replace(/<[^>]+>/g, "").trim()}\n\n`)
+    .replace(/<li[^>]*>([\s\S]*?)<\/li>/gi, "- $1\n")
+    .replace(/<\/?(ul|ol|table|thead|tbody|tr|td|th|blockquote|hr)[^>]*>/gi, "\n");
 
   // 6. Clean up excessive consecutive newlines
   result = result.replace(/\n{3,}/g, "\n\n");
