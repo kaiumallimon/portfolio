@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const title = `${settings?.name || "Kaium Al Limon"} — ${settings?.title || "Full-Stack & Design Engineer"}`;
   const description =
     settings?.headline ||
-    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science student at UIU.";
+    "Crafting minimal interfaces, cross-platform apps, and resilient distributed services. Computer Science graduate of UIU.";
 
   const ogImageUrl = `${SITE_URL}/og-image.png`;
 

@@ -140,7 +140,7 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     name: { type: String, default: "Kaium Al Limon" },
     title: { type: String, default: "Full-Stack & Design Engineer" },
     headline: { type: String, default: "Building high-precision web, mobile & distributed systems." },
-    bio: { type: String, default: "Computer Science student at UIU. Passionate about software craftsmanship, minimal design, and scalable architecture." },
+    bio: { type: String, default: "Computer Science graduate of UIU. Passionate about software craftsmanship, minimal design, and scalable architecture." },
     email: { type: String, default: "kaiumallimon@gmail.com" },
     location: { type: String, default: "Dhaka, Bangladesh" },
     timezone: { type: String, default: "Asia/Dhaka" },
