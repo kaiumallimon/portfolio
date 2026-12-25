@@ -14,16 +14,16 @@ function getAchievementImages(item: IAchievementItem): string[] {
   const id = item.id.toLowerCase();
   const text = `${item.title} ${item.award} ${item.project}`.toLowerCase();
   if (id.includes("sad") || text.includes("system analysis")) {
-    return ["/sad-lab.png", "/sad-lab-2.jpg"];
+    return ["/sad-lab.webp", "/sad-lab-2.webp"];
   }
   if (id.includes("se-") || text.includes("software engineering")) {
-    return ["/software-lab.jpg", "/software-lab-2.jpg"];
+    return ["/software-lab.webp", "/software-lab-2.webp"];
   }
   if (id.includes("dbms") || text.includes("dbms") || text.includes("database")) {
-    return ["/dbms-lab.png", "/dbms-lab-2.png"];
+    return ["/dbms-lab.webp", "/dbms-lab-2.webp"];
   }
   if (id.includes("aoop") || text.includes("aoop") || text.includes("object-oriented")) {
-    return ["/aoop-lab.jpg", "/aoop-lab-2.jpg"];
+    return ["/aoop-lab.webp", "/aoop-lab-2.webp"];
   }
   return [];
 }

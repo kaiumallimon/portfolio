@@ -181,7 +181,7 @@ export default function HomeHero({
     }
   };
 
-  const profileImage = settings?.profile_image || "/bordered.png";
+  const profileImage = settings?.profile_image || "/bordered.webp";
   const subheadline =
     settings?.hero_subheadline ||
     "Specializing in fluid Flutter mobile applications, modern Next.js web platforms, and resilient, high-speed backends built with FastAPI and Node.js + Express.";

@@ -136,7 +136,7 @@ export function MonochromeHero({
               style={{ borderRadius: "9999px" }}
             >
               <Image
-                src="/bordered.png"
+                src="/bordered.webp"
                 alt={settings.name}
                 fill
                 priority
