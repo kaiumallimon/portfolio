@@ -60,7 +60,7 @@ export default async function ContactPage() {
     <div className="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 selection:bg-zinc-900 selection:text-white dark:selection:bg-white dark:selection:text-zinc-950 transition-colors duration-200">
       <div className="mx-auto max-w-5xl bg-white dark:bg-zinc-950 border-x border-zinc-200 dark:border-zinc-800 min-h-screen flex flex-col">
         <MonochromeHeader />
-        <main className="flex-1">
+        <main id="main-content" className="flex-1">
           <section className="w-full border-b border-zinc-200 dark:border-zinc-800">
             <div className="px-4 sm:px-6 py-14 sm:py-20 max-w-2xl mx-auto space-y-6">
               <div className="space-y-3 text-center">

@@ -194,7 +194,7 @@ export function MonochromeFooter({ settings }: { settings: Partial<ISiteSettings
           </div>
 
           {/* Copyright Notice */}
-          <div className="relative z-10 flex items-center justify-center mt-6 text-[10px] sm:text-[11px] font-mono text-zinc-400 dark:text-zinc-600">
+          <div className="relative z-10 flex items-center justify-center mt-6 text-[10px] sm:text-[11px] font-mono text-zinc-600 dark:text-zinc-400">
             <span>© {new Date().getFullYear()} Kaium Al Limon</span>
           </div>
 

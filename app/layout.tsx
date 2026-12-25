@@ -164,6 +164,12 @@ export default async function RootLayout({
           <GAListener />
         </Suspense>
 
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-md focus:bg-zinc-950 focus:text-white dark:focus:bg-zinc-50 dark:focus:text-zinc-950 font-mono text-xs font-semibold"
+        >
+          Skip to content
+        </a>
         <SmoothScrollProvider>
           <ClickSpark preset="comet">
             {children}

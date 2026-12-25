@@ -158,7 +158,7 @@ export function MonochromeMainPage({
           coverRef={coverRef}
         />
 
-        <main>
+        <main id="main-content">
           {/* 1. Hero — coverRef attached to the cover div */}
           <MonochromeHero settings={settings} coverRef={coverRef} />
 
