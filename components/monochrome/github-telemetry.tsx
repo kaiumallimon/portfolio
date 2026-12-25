@@ -10,6 +10,7 @@ import { ActivityCalendar } from "react-activity-calendar";
 import "react-activity-calendar/tooltips.css";
 import {
   AVAILABLE_YEARS,
+  CURRENT_YEAR,
   getContributionByYear,
   YearContributionInfo,
 } from "@/lib/github-data";
@@ -24,9 +25,9 @@ export function MonochromeGitHubTelemetry({
   stats?: GitHubStats | null;
   username?: string;
 }) {
-  // Available years: 2026 (running year, Jan 01 to today), 2025, 2024, 2023
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
-  const [targetYear, setTargetYear] = useState<number>(2026);
+  // Running year first (Jan 01 to today), then previous years
+  const [selectedYear, setSelectedYear] = useState<number>(CURRENT_YEAR);
+  const [targetYear, setTargetYear] = useState<number>(CURRENT_YEAR);
   const [isSnakeLoading, setIsSnakeLoading] = useState<boolean>(false);
   const [isArcadeMode, setIsArcadeMode] = useState<boolean>(false);
   const [isDark, setIsDark] = useState<boolean>(true);
@@ -61,13 +62,13 @@ export function MonochromeGitHubTelemetry({
   // Fetch live running-year data on mount
   useEffect(() => {
     let active = true;
-    fetch(`/api/github/contributions?year=2026&username=${username}`)
+    fetch(`/api/github/contributions?year=${CURRENT_YEAR}&username=${username}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((live) => {
         if (active && live && live.total !== undefined) {
           setYearsData((prev) => ({
             ...prev,
-            2026: live,
+            [CURRENT_YEAR]: live,
           }));
         }
       })
